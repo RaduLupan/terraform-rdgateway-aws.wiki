@@ -1,1 +1,1 @@
-# Deploy a RD Gateway with Letsencrypt SSL in AWS Using Terraform
+# How To Deploy a Remote Desktop Gateway with Free and Auto-Renewing SSL Certificate in AWS Using Terraform
