@@ -4,4 +4,8 @@
 The Remote Desktop Gateway (RD Gateway) is a component of Microsoft [Remote Desktop Services](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-plan-access-from-anywhere) (RDS) platform that allows end users to connect to internal network resources securely from outside the corporate firewall.
 
 If you are an AWS Cloud administrator managing multiple Windows workloads, the RD Gateway allows you to establish secure, encrypted connections with your Windows-based [EC2 instances](https://aws.amazon.com/ec2) using RDP over HTTPS without needing a virtual private network (VPN).
+
+The [AWS QuickStart](https://github.com/aws-quickstart/quickstart-microsoft-rdgateway) team have done a great job creating [CloudFormation](https://aws.amazon.com/cloudformation/) templates that automate the deployment of RD Gateway in various scenarios. However, they use a self-signed SSL/TLS certificate and leave it up to you to obtain a certificate signed by a universally trusted Certificate Authority.
+
+In this post, I will show how you can deploy an RD Gateway and get a fee [Letsencrypt](https://letsencrypt.org/) SSL/TLS certificate that is universally trusted and renews by itself every 60 days.
 ## Prerequisites
