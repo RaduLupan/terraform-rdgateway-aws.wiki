@@ -23,7 +23,7 @@ git clone https://github.com/RaduLupan/terraform-rdgateway-aws.git
 ## Step 2 (Optional) — Create a Virtual Private Cloud (VPC)
 If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your chance to create one using the Terraform configurations in the [/vpc](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/vpc) folder.
 
-```
+***
 **AWS Simple AD**: If you plan on creating a Simple AD directory make sure you select an AWs region that supports this service.
-```
+***
 
