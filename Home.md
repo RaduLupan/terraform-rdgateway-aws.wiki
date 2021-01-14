@@ -26,4 +26,5 @@ If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your cha
 ---
 **NOTE**
 It works with almost all markdown flavours (the below blank line matters).
+
 ---
