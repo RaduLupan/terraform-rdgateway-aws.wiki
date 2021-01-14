@@ -12,4 +12,4 @@ In this post, I will show how you can use Terraform to deploy an RD Gateway and 
 * [Amazon Web Services (AWS) account](http://aws.amazon.com/).
 * Terraform 0.13 installed on your computer. Check out HasiCorp [documentation](https://learn.hashicorp.com/terraform/azure/install) on how to install Terraform.
 * Registered Internet domain. Check out [Dot TK Registry](http://www.dot.tk) as they offer free .tk domains.
-* Git installed on your computer. Check out the the [download](https://git-scm.com/downloads) page to download the git package for your operating system.
+* Git installed on your computer. Check out the [download](https://git-scm.com/downloads) page to get the package for your operating system.
