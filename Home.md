@@ -24,5 +24,5 @@ git clone https://github.com/RaduLupan/terraform-rdgateway-aws.git
 If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your chance to create one using the Terraform configurations in the [/vpc](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/vpc) folder.
 
 <$>[note]
-**Note:** This is a note.
+Test
 <$>
