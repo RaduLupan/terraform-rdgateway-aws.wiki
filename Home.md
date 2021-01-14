@@ -9,3 +9,6 @@ The [AWS QuickStart](https://github.com/aws-quickstart/quickstart-microsoft-rdga
 
 In this post, I will show how you can use Terraform to deploy an RD Gateway and get a fee [Letsencrypt](https://letsencrypt.org/) SSL/TLS certificate that is universally trusted and renews by itself every 60 days.
 ## Prerequisites
+* [Amazon Web Services (AWS) account](http://aws.amazon.com/).
+* Terraform 0.13 installed on your computer. Check out HasiCorp [documentation](https://learn.hashicorp.com/terraform/azure/install) on how to install Terraform.
+* Registered Internet domain. Check out [Dot TK Registry](http://www.dot.tk) as they offer free .tk domains.
