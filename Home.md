@@ -18,5 +18,5 @@ In this post, I will show how you can use Terraform to deploy an RD Gateway and 
 First things first, open a Terminal window and clone the repository
 
 ```command
-$ git clone https://github.com/RaduLupan/terraform-rdgateway-aws.git
+git clone https://github.com/RaduLupan/terraform-rdgateway-aws.git
 ```
