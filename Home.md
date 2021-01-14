@@ -14,5 +14,9 @@ In this post, I will show how you can use Terraform to deploy an RD Gateway and 
 * Registered Internet domain. Check out [Dot TK Registry](http://www.dot.tk) as they offer free .tk domains.
 * Git installed on your computer. Check out the [download](https://git-scm.com/downloads) page to get the package for your operating system.
 
-## Step 1 — Clone the repository
+## Step 1 — Clone the [terraform-rdgateway-aws](https://github.com/RaduLupan/terraform-rdgateway-aws) repository
 First things first, open a Terminal window and clone the repository
+
+```command
+sudo nano /etc/nginx.com
+```
