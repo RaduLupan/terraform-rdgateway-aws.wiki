@@ -28,3 +28,5 @@ If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your cha
 It works with almost all markdown flavours (the below blank line matters).
 
 ---
+
+**_NOTE:_**  The note content.
