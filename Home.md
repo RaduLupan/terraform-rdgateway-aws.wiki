@@ -40,7 +40,7 @@ region ="us-west-2"
 vpc_cdr="172.16.0.0/16"
 ```
 
-In the vpc folder you can proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html) which will download the required plugins in a hidden subfolder called .terraform, and confirm it can connect to the backend.
+In the vpc folder you can proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
 
 ```
 terraform init
