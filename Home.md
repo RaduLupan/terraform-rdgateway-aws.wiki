@@ -25,6 +25,6 @@ If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your cha
 
 ***
 **AWS Directory Service Simple AD**  
-While the RD Gateway works with both [Simple AD](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_simple_ad.html) and [Microsoft AD](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html) directories, the former service is not available in all regions. If you plan on creating a Simple AD directory make sure you select an AWs region that supports this service.
+While the RD Gateway works with both [Simple AD](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_simple_ad.html) and [Microsoft AD](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html) directories, the former service is not available in all regions. If you plan on creating a Simple AD directory make sure you select an AWS region that supports this service.
 ***
 
