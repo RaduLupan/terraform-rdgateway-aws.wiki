@@ -35,7 +35,7 @@ While the RD Gateway works with both [Simple AD](https://docs.aws.amazon.com/dir
 
 With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the vpc folder:
 
-```
+```text file content
 region ="us-west-2"
 vpc_cdr="172.16.0.0/16"
 ```
