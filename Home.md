@@ -24,7 +24,9 @@ git clone https://github.com/RaduLupan/terraform-rdgateway-aws.git
 If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your chance to create one using the Terraform configurations in the [/vpc](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/vpc) folder.
 
 The **main.tf** configuration invokes the [vpc module](https://github.com/terraform-aws-modules/terraform-aws-vpc) from Terraform Registry to deploy a VPC and needs the following inputs defined in the **variables.tf** file:
-* **region**: The AWS region where you want to deploy the VPC in. 
+* **region**: The AWS region where to deploy the VPC in. We select **us-west-2** for this example.
+* **environment**: A label for the environment that can be anything like dev, test, prod or anything else that makes sense for you. Default is **dev**.
+* **vpc_cidr**: The IP space associated with the VPC in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation. Select a private address space as per [RFC1918](https://tools.ietf.org/html/rfc1918). Default is **10.0.0.0/16**
 
 ***
 **AWS Directory Service Simple AD**  
