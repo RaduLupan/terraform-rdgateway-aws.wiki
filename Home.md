@@ -42,6 +42,12 @@ vpc_cdr="172.16.0.0/16"
 
 In the vpc folder you can proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
 
-```
+```command
 terraform init
+```
+
+We will skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go straight to apply:
+
+```command
+terraform apply
 ```
