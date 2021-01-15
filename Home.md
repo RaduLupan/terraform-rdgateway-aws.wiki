@@ -33,9 +33,10 @@ The **main.tf** configuration invokes the [vpc module](https://github.com/terraf
 While the RD Gateway works with both [Simple AD](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_simple_ad.html) and [Microsoft AD](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html) directories, the former service is not available in all regions. If you plan on creating a Simple AD directory make sure you select an AWS region that supports this service.
 ***
 
-With the input variables established, open your favorite text editor and create a file called **terraform.tfvars**:
+With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the vpc folder:
 
-```
+```text file content
 region ="us-west-2"
 vpc_cdr="172.16.0.0/16"
 ```
+
