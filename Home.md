@@ -24,6 +24,7 @@ git clone https://github.com/RaduLupan/terraform-rdgateway-aws.git
 If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your chance to create one using the Terraform configurations in the [/vpc](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/vpc) folder.
 
 ***
-**AWS Simple AD**: If you plan on creating a Simple AD directory make sure you select an AWs region that supports this service.
+**AWS Directory Service Simple AD**
+While the RD Gateway works with both [Simple AD](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_simple_ad.html) and [Microsoft AD](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html) directories, the former service is not available in all regions. If you plan on creating a Simple AD directory make sure you select an AWs region that supports this service.
 ***
 
