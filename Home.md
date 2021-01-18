@@ -54,4 +54,4 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 terraform apply
 ```
 
-![terraform apply was run in the vpc folder](/images/vpc-terraform-apply.PNG)
+![terraform apply was run in the vpc folder](./images/vpc-terraform-apply.PNG)
