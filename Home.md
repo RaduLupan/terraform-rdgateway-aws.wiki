@@ -56,4 +56,8 @@ terraform apply
 
 Note the **Outputs** section displaying the properties of the public and private subnets along with the VPC ID.
 
-![terraform-apply-in-the-vpc-folder](./images/vpc-terraform-apply.PNG)
+![vpc-terraform-apply](./images/vpc-terraform-apply.PNG)
+
+Logon to your AWS account, select the VPC service in the us-west-2 (Oregon) region and note the newly created VPC:
+
+![aws-console-vpc-service](./images/aws-console-vpc-service.PNG)
