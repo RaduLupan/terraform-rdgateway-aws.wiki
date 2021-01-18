@@ -54,6 +54,6 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 terraform apply
 ```
 
-Note the Outputs section that shows the properties of the public and private subnets along with the VPC ID.
+Note the Outputs section displaying the properties of the public and private subnets along with the VPC ID.
 
 ![terraform-apply-in-the-vpc-folder](./images/vpc-terraform-apply.PNG)
