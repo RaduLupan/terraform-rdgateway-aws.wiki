@@ -68,3 +68,5 @@ Logon to your AWS account, select the VPC service in the us-west-2 (Oregon) regi
 ![aws-console-vpc-service](./images/aws-console-vpc-service.PNG)
 
 Your VPC is now ready and you can proceed with the next step.
+
+## Step 3 (Optional) — Create an AWS Directory Service (Simple AD or Microsoft AD) 
