@@ -58,6 +58,8 @@ Note the **Outputs** section displaying the properties of the public and private
 
 ![vpc-terraform-apply](./images/vpc-terraform-apply.PNG)
 
-Logon to your AWS account, select the VPC service in the us-west-2 (Oregon) region and note the newly created VPC:
+Logon to your AWS account, select the VPC service in the us-west-2 (Oregon) region and note the newly created VPC.
 
 ![aws-console-vpc-service](./images/aws-console-vpc-service.PNG)
+
+Your VPC is now ready and you can proceed with the next step.
