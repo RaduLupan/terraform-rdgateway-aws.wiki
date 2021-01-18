@@ -39,7 +39,7 @@ With the input variables established, open your favourite text editor, create a 
 
 ```text file content
 region ="us-west-2"
-vpc_cdr="172.16.0.0/16"
+vpc_cidr="172.16.0.0/16"
 ```
 
 In the vpc folder you can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
