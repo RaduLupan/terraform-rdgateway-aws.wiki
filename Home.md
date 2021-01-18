@@ -24,11 +24,11 @@ git clone https://github.com/RaduLupan/terraform-rdgateway-aws.git
 If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your chance to create one using the Terraform configurations in the [/vpc](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/vpc) folder.
 
 The **main.tf** configuration invokes the [vpc module](https://github.com/terraform-aws-modules/terraform-aws-vpc) from Terraform Registry to deploy a VPC with the following resources:
-* 2 x Public subnets in two different availability zones. The RD Gateway needs to be deployed in a public subnet so you can use either one for it later.
-* 2 x Private subnets in two different availability zones. The AWS Managed Directory Service (both Microsoft AD and Simple AD) require two subnets for the domain controllers so you can use those for that purpose later.
+* 2 x Public subnets in two different availability zones. The RD Gateway needs to sit on a public subnet so you can use either one of those for it later.
+* 2 x Private subnets in two different availability zones. The AWS Managed Directory Service (both Microsoft AD and Simple AD) requires two subnets for the domain controllers so you can use those for that purpose later.
 * 1 x Internet Gateway attached to the VPC that allows for traffic in and out of the public subnets.
 * 1 x NAT Gateway sitting on one of the public subnets with an elastic IP attached allowing outgoing traffic to the Internet from both private subnets.
-* 2 x Route tables one for the public subnets with default route targeting the Internet Gateway and one for the private subnets with default route targeting the NAT Gateway.  
+* 2 x [Route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html) one for the public subnets with the 0.0.0.0/0 route targeting the Internet Gateway and one for the private subnets with the 0.0.0.0/0 route targeting the NAT Gateway.  
 
 The following inputs are defined in the **variables.tf** file:
 * **region**: The AWS region where to deploy the VPC in. We select **us-west-2** for this example.
