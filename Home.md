@@ -42,7 +42,7 @@ While the RD Gateway works with both [Simple AD](https://docs.aws.amazon.com/dir
 
 With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the vpc folder:
 
-```text file content
+```terraform.tfvars
 region ="us-west-2"
 vpc_cidr="172.16.0.0/16"
 ```
@@ -81,3 +81,10 @@ The following inputs are defined in the [variables.tf](https://github.com/RaduLu
 * **ad_admin_password**: The password for the administrator (if SimpleAD directory is created) or admin account (in case of MicrosoftAD). 
 * **vpc_id**: The ID of your VPC or the ID of the VPC created in step 2, from the ```Outputs``` section.
 * **subnet_ids**: Comma separated list of private subnet IDs that the domain controllers will be deployed in. List must be enclosed in square brackets i.e. ["subnet-0011","subnet-2233"]. If you do not have a VPC get the IDs for the private subnets created in step 2, from the ```Outputs``` section.
+
+With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the vpc folder:
+
+```terraform.tfvars
+region ="us-west-2"
+vpc_cidr="172.16.0.0/16"
+```
