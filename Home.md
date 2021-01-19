@@ -23,9 +23,14 @@ git clone https://github.com/RaduLupan/terraform-rdgateway-aws.git
 ## Step 2 (Optional) — Create a Virtual Private Cloud (VPC)
 If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your chance to create one using the Terraform configurations in the [/vpc](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/vpc) folder.
 
-The **main.tf** configuration invokes the [vpc module](https://github.com/terraform-aws-modules/terraform-aws-vpc) from Terraform Registry to deploy the following resources in your AWS account:
+The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/vpc/main.tf) configuration invokes the [vpc module](https://github.com/terraform-aws-modules/terraform-aws-vpc) from Terraform Registry to deploy a VPC with the following resources:
+* 2 x Public subnets in two different availability zones. The RD Gateway needs to sit on a public subnet so you can use either one of those for it later.
+* 2 x Private subnets in two different availability zones. The AWS Managed Directory Service (both Microsoft AD and Simple AD) requires two subnets for the domain controllers so you can use those for that purpose later.
+* 1 x Internet Gateway attached to the VPC that allows for traffic in and out of the public subnets.
+* 1 x NAT Gateway sitting on one of the public subnets with an elastic IP attached allowing outgoing traffic to the Internet from both private subnets.
+* 2 x [Route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html) one for the public subnets with the 0.0.0.0/0 route targeting the Internet Gateway and one for the private subnets with the 0.0.0.0/0 route targeting the NAT Gateway.  
 
-The following inputs are defined in the **variables.tf** file:
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/vpc/variables.tf) file:
 * **region**: The AWS region where to deploy the VPC in. We select **us-west-2** for this example.
 * **environment**: A label for the environment that can be anything like dev, test, prod or anything else that makes sense for you. Default is **dev**.
 * **vpc_cidr**: The IP space associated with the VPC in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation. Select a private address space as per [RFC1918](https://tools.ietf.org/html/rfc1918). Default is **10.0.0.0/16** but let's choose a different value for this example: **172.16.0.0/16**.
@@ -37,7 +42,7 @@ While the RD Gateway works with both [Simple AD](https://docs.aws.amazon.com/dir
 
 With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the vpc folder:
 
-```text file content
+```terraform-tfvars
 region ="us-west-2"
 vpc_cidr="172.16.0.0/16"
 ```
@@ -54,6 +59,57 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 terraform apply
 ```
 
-Note the **Outputs** section displaying the properties of the public and private subnets along with the VPC ID.
+Note the ```Outputs``` section displaying the properties of the public and private subnets along with the VPC ID.
 
-![terraform-apply-in-the-vpc-folder](./images/vpc-terraform-apply.PNG)
+![vpc-terraform-apply](./images/vpc-terraform-apply.PNG)
+
+Logon to your AWS account, select the VPC service in the us-west-2 (Oregon) region and note the newly created VPC.
+
+![aws-console-vpc-service](./images/aws-console-vpc-service.PNG)
+
+Your VPC is now ready and you can proceed with the next step.
+
+## Step 3 (Optional) — Create an AWS Directory Service (Simple AD or Microsoft AD) 
+If you do not have an Active Directory domain in AWS already, here is your chance to create one using the Terraform configurations in the [/ad](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/ad) folder.
+
+The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/ad/main.tf) configuration deploys an AWS managed Directory Service (either Simple AD or Microsoft AD) in the private subnets of your VPC. 
+
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/ad/variables.tf) file:
+* **region**: The AWS region where your VPC is in. We select **us-west-2** for this example since that's the region where the VPC was deployed in step 2.
+* **ad_directory_type**: AD directory type selector. Valid values are ```SimpleAD``` and ```MicrosoftAD```. We select ```SimpleAD``` for this example since it's available in the **us-west-2** region.
+* **ad_domain_fqdn**: The fully qualified domain name of the AD domain. We select ```derasys.ad``` for this example.
+* **ad_admin_password**: The password for the administrator (if SimpleAD directory is created) or admin account (in case of MicrosoftAD). 
+* **vpc_id**: The ID of your VPC or the ID of the VPC created in step 2, from the ```Outputs``` section.
+* **subnet_ids**: Comma separated list of private subnet IDs that the domain controllers will be deployed in. List must be enclosed in square brackets i.e. ["subnet-0011","subnet-2233"]. If you do not have a VPC get the IDs of the private subnets created in step 2, from the ```Outputs``` section.
+
+With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the ad folder:
+
+```terraform-tfvars
+region              = "us-west-2"
+ad_directory_type   = "SimpleAD"
+ad_domain_fqdn      = "derasys.ad"
+# ad_admin_password = "YourSuperStrongPassword"
+vpc_id              = "vpc-02d20d9106883abd1"
+subnet_ids          = ["subnet-0a8fa16bde802799e", "subnet-096f56b34dd244255"]
+```
+
+***
+**Passwords in Terraform**  
+Note that the ```ad_admin_password``` variable row is commented out with the '#' character. You do NOT have to feed all your variable values in the terraform.tfvars file. You could also create environment variables or pass the values when prompted or enter them at command line in the plan or apply phase. See this HashiCorp Learn [tutorial](https://learn.hashicorp.com/tutorials/terraform/aws-variables) for more on this topic.
+No matter how you feed your [sensitive data](https://www.terraform.io/docs/state/sensitive-data.html) it WILL land in the [Terraform state](https://www.terraform.io/docs/state/purpose.html) file in clear text! It is critically important to use a backend that supports encryption at rest such as AWS S3 or [Terraform Cloud](https://www.hashicorp.com/products/terraform/editions/cloud).
+***
+
+In the ad folder you can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
+
+```command
+terraform init
+```
+
+Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go straight to apply:
+
+```command
+terraform apply
+```
+Note the ```Outputs``` section displaying the properties of the SimpleAD directory: directory ID, the IPs of the DNS servers and the domain fully qualified domain name.
+
+![ad-terraform-apply](./images/ad-terraform-apply.PNG)
