@@ -110,6 +110,6 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 ```command
 terraform apply
 ```
-Note the ```Outputs``` section displaying the properties of the SimpleAD directory: directory ID, the IPs of the DNS servers and the domain fully qualified domain name.
+Note the ```Outputs``` section displaying the properties of the SimpleAD directory: directory ID, the IPs of the DNS servers and the fully qualified domain name.
 
 ![ad-terraform-apply](./images/ad-terraform-apply.PNG)
