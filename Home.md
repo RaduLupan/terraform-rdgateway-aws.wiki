@@ -79,4 +79,5 @@ The following inputs are defined in the [variables.tf](https://github.com/RaduLu
 * **ad_directory_type**: AD directory type selector. Valid values are ```SimpleAD``` and ```MicrosoftAD```.
 * **ad_domain_fqdn**: The fully qualified domain name of the AD domain. We select **derasys.ad** for this example.
 * **ad_admin_password**: The password for the administrator (if SimpleAD directory is created) or admin account (in case of MicrosoftAD). 
-* **vpc_id**: The ID of your VPC. If you followed this guide that would be the 
+* **vpc_id**: The ID of your VPC or the ID of the VPC created in step 2, from the ```Outputs``` section.
+* **subnet_ids**: Comma separated list of private subnet IDs that the domain controllers will be deployed in. List must be enclosed in square brackets i.e. ["subnet-0011","subnet-2233"]. If you do not have a VPC get the IDs for the private subnets created in step 2, from the ```Outputs``` section.
