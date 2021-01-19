@@ -23,7 +23,7 @@ git clone https://github.com/RaduLupan/terraform-rdgateway-aws.git
 ## Step 2 (Optional) — Create a Virtual Private Cloud (VPC)
 If you do not have a [VPC](https://aws.amazon.com/vpc) already, here is your chance to create one using the Terraform configurations in the [/vpc](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/vpc) folder.
 
-The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/vpc/main.tf) configuration invokes the [vpc module](https://github.com/terraform-aws-modules/terraform-aws-vpc) from Terraform Registry to deploy a VPC with the following resources:
+The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/vpc/main.tf) configuration invokes the [vpc module](https://github.com/terraform-aws-modules/terraform-aws-vpc) from Terraform Registry to deploy a VPC with the following resources:
 * 2 x Public subnets in two different availability zones. The RD Gateway needs to sit on a public subnet so you can use either one of those for it later.
 * 2 x Private subnets in two different availability zones. The AWS Managed Directory Service (both Microsoft AD and Simple AD) requires two subnets for the domain controllers so you can use those for that purpose later.
 * 1 x Internet Gateway attached to the VPC that allows for traffic in and out of the public subnets.
