@@ -76,15 +76,23 @@ The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/ad/
 
 The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/ad/variables.tf) file:
 * **region**: The AWS region where your VPC is in. We select **us-west-2** for this example since that's the region where the VPC was deployed in step 2.
-* **ad_directory_type**: AD directory type selector. Valid values are ```SimpleAD``` and ```MicrosoftAD```.
-* **ad_domain_fqdn**: The fully qualified domain name of the AD domain. We select **derasys.ad** for this example.
+* **ad_directory_type**: AD directory type selector. Valid values are ```SimpleAD``` and ```MicrosoftAD```. We select ```SimpleAD``` for this example since it's available in the **us-west-2** region.
+* **ad_domain_fqdn**: The fully qualified domain name of the AD domain. We select ```derasys.ad``` for this example.
 * **ad_admin_password**: The password for the administrator (if SimpleAD directory is created) or admin account (in case of MicrosoftAD). 
 * **vpc_id**: The ID of your VPC or the ID of the VPC created in step 2, from the ```Outputs``` section.
-* **subnet_ids**: Comma separated list of private subnet IDs that the domain controllers will be deployed in. List must be enclosed in square brackets i.e. ["subnet-0011","subnet-2233"]. If you do not have a VPC get the IDs for the private subnets created in step 2, from the ```Outputs``` section.
+* **subnet_ids**: Comma separated list of private subnet IDs that the domain controllers will be deployed in. List must be enclosed in square brackets i.e. ["subnet-0011","subnet-2233"]. If you do not have a VPC get the IDs of the private subnets created in step 2, from the ```Outputs``` section.
 
-With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the vpc folder:
+With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the ad folder:
 
-```terraform.tfvars
-region ="us-west-2"
-vpc_cidr="172.16.0.0/16"
+```terraform-tfvars
+region              = "us-west-2"
+ad_directory_type   = "SimpleAD"
+ad_domain_fqdn      = "derasys.ad"
+# ad_admin_password = "YourSuperStrongPassword"
+vpc_id              = "vpc-02d20d9106883abd1"
+subnet_ids          = ["subnet-0a8fa16bde802799e", "subnet-096f56b34dd244255"]
 ```
+
+***
+**Passing passwords in Terraform**  
+***
