@@ -71,3 +71,10 @@ Your VPC is now ready and you can proceed with the next step.
 
 ## Step 3 (Optional) — Create an AWS Directory Service (Simple AD or Microsoft AD) 
 If you do not have an Active Directory in AWS already, here is your chance to create one using the Terraform configurations in the [/ad](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/ad) folder.
+
+The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/ad/main.tf) configuration deploys an AWS managed Directory Service (either Simple AD or Microsoft AD) in the private subnets in your VPC. 
+
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/ad/variables.tf) file:
+* **region**: The AWS region where to deploy the VPC in. We select **us-west-2** for this example.
+* **environment**: A label for the environment that can be anything like dev, test, prod or anything else that makes sense for you. Default is **dev**.
+* **vpc_cidr**: The IP space associated with the VPC in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation. Select a private address space as per [RFC1918](https://tools.ietf.org/html/rfc1918). Default is **10.0.0.0/16** but let's choose a different value for this example: **172.16.0.0/16**.
