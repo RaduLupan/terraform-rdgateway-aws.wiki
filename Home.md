@@ -96,4 +96,5 @@ subnet_ids          = ["subnet-0a8fa16bde802799e", "subnet-096f56b34dd244255"]
 ***
 **Passwords in Terraform**  
 Note that the ```ad_admin_password``` variable row is commented out with the '#' character. You do NOT have to feed all your variable values in the terraform.tfvars file. You could also create environment variables or pass the values when prompted or enter them at command line in the plan or apply phase. See this HashiCorp Learn [tutorial](https://learn.hashicorp.com/tutorials/terraform/aws-variables) for more on this topic.
+No matter how you feed your [sensitive data](https://www.terraform.io/docs/state/sensitive-data.html) it WILL land in the [Terraform state](https://www.terraform.io/docs/state/purpose.html) file in clear text! It is critically important to use a backend that supports encryption at rest such as AWS S3 or [Terraform Cloud](https://www.hashicorp.com/products/terraform/editions/cloud).
 ***
