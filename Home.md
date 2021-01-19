@@ -30,7 +30,7 @@ The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/vpc
 * 1 x NAT Gateway sitting on one of the public subnets with an elastic IP attached allowing outgoing traffic to the Internet from both private subnets.
 * 2 x [Route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html) one for the public subnets with the 0.0.0.0/0 route targeting the Internet Gateway and one for the private subnets with the 0.0.0.0/0 route targeting the NAT Gateway.  
 
-The following inputs are defined in the **variables.tf** file:
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/vpc/variables.tf) file:
 * **region**: The AWS region where to deploy the VPC in. We select **us-west-2** for this example.
 * **environment**: A label for the environment that can be anything like dev, test, prod or anything else that makes sense for you. Default is **dev**.
 * **vpc_cidr**: The IP space associated with the VPC in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation. Select a private address space as per [RFC1918](https://tools.ietf.org/html/rfc1918). Default is **10.0.0.0/16** but let's choose a different value for this example: **172.16.0.0/16**.
