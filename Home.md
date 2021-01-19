@@ -70,3 +70,4 @@ Logon to your AWS account, select the VPC service in the us-west-2 (Oregon) regi
 Your VPC is now ready and you can proceed with the next step.
 
 ## Step 3 (Optional) — Create an AWS Directory Service (Simple AD or Microsoft AD) 
+If you do not have an Active Directory in AWS already, here is your chance to create one using the Terraform configurations in the [/ad](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/ad) folder.
