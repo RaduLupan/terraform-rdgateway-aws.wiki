@@ -113,3 +113,7 @@ terraform apply
 Note the ```Outputs``` section displaying the properties of the SimpleAD directory: directory ID, the IPs of the DNS servers and the fully qualified domain name.
 
 ![ad-terraform-apply](./images/ad-terraform-apply.PNG)
+
+Logon to your AWS account, select the Directory service in the us-west-2 (Oregon) region and note the newly created SimpleAD directory.
+
+![aws-console-ad-service](./images/aws-console-ad-service.PNG)
