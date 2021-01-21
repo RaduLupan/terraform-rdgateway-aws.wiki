@@ -126,5 +126,6 @@ The high level description of the workflow is below:
 3. The certificate is delivered in [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format and is saved in an S3 bucket.
 4. Upon receiving the certificate, the S3 bucket notifies an SQS queue. There are 5 messages sent to the SQS queue, indicating the URL for the files received.
 5. The RD Gateway instance that you will deploy in the next step has a daily scheduled task that polls messages from the SQS queue and if any messages there it will download the PEM files from the S3 bucket, convert the public certificate and the private key in to a PFX file and install the certificate on the RD Gateway server.
+6. The Letsencrypt certificate is valid for 90 days and a new one will be obtained in 60 days when the certbot Lambda function is scheduled to run again.
 
 The Terraform configurations are found in the [/letsencrypt-tls](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/letsencrypt-tls) folder.
