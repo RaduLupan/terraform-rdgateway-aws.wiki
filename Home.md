@@ -123,4 +123,8 @@ Here we deploy the components required for obtaining a free TLS certificate from
 The high level description of the workflow is below:
 1. Every 60 days a Lambda function that runs the [certbot](https://certbot.eff.org/) is triggered.
 2. The certbot contacts the [Letsencrypt](https://letsencrypt.org/how-it-works/) API, requests a TLS certificate, uses DNS validation to respond to the challenge by creating required TXT record in the Route 53 zone and asks Letsencrypt to verify.
-3.  certificate for The certificate is delivered in [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format and is saved in an S3 bucket. Upon receiving the certificate, the S3 bucket notifies an SQS queue. The Terraform configurations are found in the [/letsencrypt-tls](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/letsencrypt-tls) folder.
+3. The certificate is delivered in [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format and is saved in an S3 bucket.
+4. Upon receiving the certificate, the S3 bucket notifies an SQS queue. There are 5 messages sent to the SQS queue, indicating the URL for the files received.
+5. The RD Gateway instance that you will deploy in the next step has a daily scheduled task that polls messages from the SQS queue and if any messages there it will download the PEM files from the S3 bucket, convert the public certificate and the private key in to a PFX file and install the certificate on the RD Gateway server.
+
+The Terraform configurations are found in the [/letsencrypt-tls](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/letsencrypt-tls) folder.
