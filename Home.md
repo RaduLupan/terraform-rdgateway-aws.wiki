@@ -117,3 +117,6 @@ Note the ```Outputs``` section displaying the properties of the SimpleAD directo
 Logon to your AWS account, select the Directory service in the us-west-2 (Oregon) region and note the newly created SimpleAD directory.
 
 ![aws-console-ad-service](./images/aws-console-ad-service.PNG)
+
+## Step 4 — Create the letsencrypt-tls layer: Lambda function, S3 bucket and SQS queue
+Here we deploy the pieces required for obtaining a free TLS certificate from Letsencrypt by running the certbot in a Lambda function. The certificate comes in PEM format and is saved in an S3 bucket. Upon receiving the certificate, the S3 bucket notifies an SQS queue. The Terraform configurations are found in the [/letsencrypt-tls](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/letsencrypt-tls) folder.
