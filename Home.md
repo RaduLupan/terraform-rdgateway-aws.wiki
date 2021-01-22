@@ -129,3 +129,8 @@ The high level description of the workflow is below:
 6. The Letsencrypt certificate is valid for 90 days and a new one will be obtained in 60 days when the certbot Lambda function is scheduled to run again.
 
 The Terraform configurations are found in the [/letsencrypt-tls](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/letsencrypt-tls) folder.
+
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/letsencrypt-tls/variables.tf) file:
+* **region**: The AWS region where the resources will be deployed in. We select **us-west-2** for this example since that's the region where the VPC was deployed in step 2 but technically you can deploy the TLS layer in any other region.
+* **route53_public_zone**: The name of the public Route 53 zone (domain name) that Letsencrypt certificates are issued for. The certbot Lambda function is given permissions to create records in this zone in response to the Letsencrypt API challenge. I select my domain ```derasys.ml``` for this example.
+* **certbot_zip**: The name of the certbot zip artifact to use. This is the core of this layer, that makes magic happen. I have 
