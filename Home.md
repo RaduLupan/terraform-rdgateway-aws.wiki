@@ -113,3 +113,29 @@ terraform apply
 Note the ```Outputs``` section displaying the properties of the SimpleAD directory: directory ID, the IPs of the DNS servers and the fully qualified domain name.
 
 ![ad-terraform-apply](./images/ad-terraform-apply.PNG)
+
+Logon to your AWS account, select the Directory service in the us-west-2 (Oregon) region and note the newly created SimpleAD directory.
+
+![aws-console-ad-service](./images/aws-console-ad-service.PNG)
+
+## Step 4 — Create the TLS layer: Lambda function, S3 bucket and SQS queue
+Here we deploy the components required for obtaining a free TLS certificate from [Letsencrypt](https://letsencrypt.org/).
+The high level description of the workflow is below:
+1. Every 60 days a Lambda function that runs the [certbot](https://certbot.eff.org/) is triggered.
+2. The certbot contacts the [Letsencrypt](https://letsencrypt.org/how-it-works/) API, requests a TLS certificate, uses DNS validation to respond to the challenge by creating required TXT record in the Route 53 zone and asks Letsencrypt to verify.
+3. The certificate is delivered in [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format and is saved in an S3 bucket.
+4. Upon receiving the certificate, the S3 bucket notifies an SQS queue. There are 5 messages sent to the SQS queue, indicating the URL for the files received.
+5. The RD Gateway instance that you will deploy in the next step has a daily scheduled task that polls messages from the SQS queue and if any messages there it will download the PEM files from the S3 bucket, convert the public certificate and the private key in to a PFX file and install the certificate on the RD Gateway server.
+6. The Letsencrypt certificate is valid for 90 days and a new one will be obtained in 60 days when the certbot Lambda function is scheduled to run again.
+
+The Terraform configurations are found in the [/letsencrypt-tls](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/letsencrypt-tls) folder.
+
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/letsencrypt-tls/variables.tf) file:
+* **region**: The AWS region where the resources will be deployed in. We select **us-west-2** for this example since that's the region where the VPC was deployed in step 2 but technically you can deploy the TLS layer in any other region.
+* **route53_public_zone**: The name of the public Route 53 zone (domain name) that Letsencrypt certificates are issued for. The certbot Lambda function is given permissions to create records in this zone in response to the Letsencrypt API challenge. I select my domain ```derasys.ml``` for this example.
+* **certbot_zip**: The name of the certbot zip artifact to use. This is the core of this layer, that makes magic happen. I have borrowed the certbot-lambda code from [kingsoftgames](https://github.com/kingsoftgames/certbot-lambda) back in December 2018 and have been using this solution ever since at work to keep our RD Gateway TLS certificates for ever green! At the time of this writing - January 2021 - the only certbot version  confirmed to be working with this solution is 0.27.1. We will select ```certbot-0.27.1.zip``` for this example.
+* **environment**: A label for the environment that can be anything like dev, test, prod or anything else that makes sense for you. Default is ```dev```.
+* **s3_prefix**: The prefix to use for the name of the S3 bucket that will hold the certbot-lambda code. The name will have to be unique but you can define a prefix that makes sense to you. It defaults to ```letsencrypt-certbot-lambda```.
+* **subdomain_name**: If you use a subdomain for your RD Gateway, i.e. rdgateway.ops.example.com then this value would be ```ops```. If you actually use rdgateway.example.com then leave this variable to its default null value as in this example.
+* **email**: The email address Letsencrypt will send notifications to ahead of the certificate expiry date.
+* **windows_target**: Boolean variable set to true if the TLS certificate will be installed on a Windows machine. This is the case with the RD Gateway so we will leave the default value for this example.
