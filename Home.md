@@ -127,11 +127,16 @@ The high level description of the workflow illustrated in the diagram is below:
 4. The certbot Lambda resolves the challenge by creating the required TXT record in Route 53.
 5. The certbot Lambda notifies the Letsencrypt API that the challenge is complete.
 6. The Letsencrypt API verifies that the TXT record is in place.
-7. The Letsencrypt API issues the certificate and the certbot Lambda downloads the files on its temporary storage.
-8. The certificate is delivered in [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format and is saved in an S3 bucket.
-9. Upon receiving the certificate, the S3 bucket notifies an SQS queue. There are 5 messages sent to the SQS queue, indicating the URL for the files received.
-10. The RD Gateway instance that you will deploy in the next step has a daily scheduled task that polls messages from the SQS queue, receives the messages, there it will download the PEM files from the S3 bucket, convert the public certificate and the private key in to a PFX file and install the certificate on the RD Gateway server.
-6. The Letsencrypt certificate is valid for 90 days and a new one will be obtained in 60 days when the certbot Lambda function is scheduled to run again.
+7. The Letsencrypt API issues the certificate and the certbot Lambda downloads the [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) files on its temporary storage.
+8. The certbot Lambda delivers the PEM files to an S3 bucket.
+9. Upon receiving the PEM files, the S3 bucket notifies an SQS queue. There are 5 messages sent to the SQS queue, containing the URL for each file received.
+10. The RD Gateway instance that you will deploy in the next step has a daily scheduled task that polls messages from the SQS queue, extracts the PEM file URLs and then deletes the messages from the SQS queue.
+11. With the PEM file URLs obtained in step 10, the RD Gateway instance now downloads the PEM files from the S3 bucket, converts the public certificate and the private key in to a PFX file and installs the certificate on the RD Gateway server.
+12. The RD Gateway instance sends notification to SNS topic indicating that the TLS certificate has been renewed.
+13. The SNS subscribers receive an email.
+
+The Letsencrypt certificate is valid for 90 days and a new one will be obtained in 60 days when the certbot Lambda function is scheduled to run again.
+![letsencrypt-diagram](./images/letsencrypt-diagram.PNG)
 
 The Terraform configurations are found in the [/letsencrypt-tls](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/letsencrypt-tls) folder.
 
