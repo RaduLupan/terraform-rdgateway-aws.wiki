@@ -31,9 +31,9 @@ The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/vpc
 * 2 x [Route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html) one for the public subnets with the 0.0.0.0/0 route targeting the Internet Gateway and one for the private subnets with the 0.0.0.0/0 route targeting the NAT Gateway.  
 
 The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/vpc/variables.tf) file:
-* **region**: The AWS region where to deploy the VPC in. We select **us-west-2** for this example.
-* **environment**: A label for the environment that can be anything like dev, test, prod or anything else that makes sense for you. Default is **dev**.
-* **vpc_cidr**: The IP space associated with the VPC in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation. Select a private address space as per [RFC1918](https://tools.ietf.org/html/rfc1918). Default is **10.0.0.0/16** but let's choose a different value for this example: **172.16.0.0/16**.
+* **region**: The AWS region where to deploy the VPC in. We select ```us-west-2``` for this example.
+* **environment**: A label for the environment that can be anything like dev, test, prod or anything else that makes sense for you. Default is ```dev```.
+* **vpc_cidr**: The IP space associated with the VPC in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation. Select a private address space as per [RFC1918](https://tools.ietf.org/html/rfc1918). Default is ```10.0.0.0/16``` but let's choose a different value for this example: ```172.16.0.0/16```.
 
 ***
 **AWS Directory Service Simple AD**  
@@ -75,7 +75,7 @@ If you do not have an Active Directory domain in AWS already, here is your chanc
 The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/ad/main.tf) configuration deploys an AWS managed Directory Service (either Simple AD or Microsoft AD) in the private subnets of your VPC. 
 
 The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/ad/variables.tf) file:
-* **region**: The AWS region where your VPC is in. We select **us-west-2** for this example since that's the region where the VPC was deployed in step 2.
+* **region**: The AWS region where your VPC is in. We select ```us-west-2``` for this example since that's the region where the VPC was deployed in step 2.
 * **ad_directory_type**: AD directory type selector. Valid values are ```SimpleAD``` and ```MicrosoftAD```. We select ```SimpleAD``` for this example since it's available in the **us-west-2** region.
 * **ad_domain_fqdn**: The fully qualified domain name of the AD domain. We select ```derasys.ad``` for this example.
 * **ad_admin_password**: The password for the administrator (if SimpleAD directory is created) or admin account (in case of MicrosoftAD). 
@@ -149,3 +149,23 @@ The following inputs are defined in the [variables.tf](https://github.com/RaduLu
 * **subdomain_name**: If you use a subdomain for your RD Gateway, i.e. rdgateway.ops.example.com then this value would be ```ops```. If you actually use rdgateway.example.com then leave this variable to its default null value as in this example.
 * **email**: The email address Letsencrypt will send notifications to ahead of the certificate expiry date.
 * **windows_target**: Boolean variable set to true if the TLS certificate will be installed on a Windows machine. This is the case with the RD Gateway so we will leave the default value for this example.
+
+With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the letsencrypt-tls folder:
+
+```terraform-tfvars
+region              = "us-west-2"
+route53_public_zone = "derasys.ml"
+email               = "radu@lupan.ca"
+certbot_zip         = "certbot-0.27.1.zip"
+```
+In the letsencrypt-tls folder you can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
+
+```command
+terraform init
+```
+
+Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go straight to apply:
+
+```command
+terraform apply
+```
