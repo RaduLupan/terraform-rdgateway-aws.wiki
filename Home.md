@@ -149,3 +149,23 @@ The following inputs are defined in the [variables.tf](https://github.com/RaduLu
 * **subdomain_name**: If you use a subdomain for your RD Gateway, i.e. rdgateway.ops.example.com then this value would be ```ops```. If you actually use rdgateway.example.com then leave this variable to its default null value as in this example.
 * **email**: The email address Letsencrypt will send notifications to ahead of the certificate expiry date.
 * **windows_target**: Boolean variable set to true if the TLS certificate will be installed on a Windows machine. This is the case with the RD Gateway so we will leave the default value for this example.
+
+With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the letsencrypt-tls folder:
+
+```terraform-tfvars
+region              = "us-west-2"
+route53_public_zone = "derasys.ml"
+email               = "radu@lupan.ca"
+certbot_zip         = "certbot-0.27.1.zip"
+```
+In the ad folder you can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
+
+```command
+terraform init
+```
+
+Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go straight to apply:
+
+```command
+terraform apply
+```
