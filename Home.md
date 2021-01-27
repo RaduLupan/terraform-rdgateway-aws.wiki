@@ -176,4 +176,4 @@ Note the ```Outputs``` section displaying some properties of resources created:
 * ```s3_folder_tls```: The name of the folder in the S3 bucket that will hold the PEM files that constitute the TLS certificate.
 * ```tls_domains```: The domains the TLS certificate is issued for.
 
-![ad-terraform-apply](./images/ad-terraform-apply.PNG)
+![letsencrypt-tls-terraform-apply](./images/letsencrypt-terraform-apply.jpg)
