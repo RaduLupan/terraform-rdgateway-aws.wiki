@@ -169,3 +169,11 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 ```command
 terraform apply
 ```
+Note the ```Outputs``` section displaying some properties of resources created: 
+* ```lambda_certbot_arn```: The Amazon Resouce Number (ARN) for the certbot Lambda function.
+* ```s3_bucket_certbot```: The name of the S3 bucket that holds the artifacts -> the certbot code that the Lambda function will use and the scripts that the RD Gateway instance will download and run.
+* ```s3_bucket_tls```: The name of the S3 bucket that will receive the PEM files that constitute the TLS certificate.
+* ```s3_folder_tls```: The name of the folder in the S3 bucket that will hold the PEM files that constitute the TLS certificate.
+* ```tls_domains```: The domains the TLS certificate is issued for.
+
+![ad-terraform-apply](./images/ad-terraform-apply.PNG)
