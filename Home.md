@@ -158,7 +158,7 @@ route53_public_zone = "derasys.ml"
 email               = "radu@lupan.ca"
 certbot_zip         = "certbot-0.27.1.zip"
 ```
-In the ad folder you can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
+In the letsencrypt-tls folder you can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
 
 ```command
 terraform init
