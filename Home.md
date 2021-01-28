@@ -177,3 +177,7 @@ Note the ```Outputs``` section displaying some properties of the resources creat
 * ```tls_domains```: The domains the TLS certificate is issued for.
 
 ![letsencrypt-tls-terraform-apply](./images/letsencrypt-terraform-apply.PNG)
+
+Let's check out the resources created. Logon to your AWS account, select the S3 service and note the newly created S3 bucket derasys.ml-letsencrypt-tls-us-west-2. The bucket is now empty but once the certbot Lambda function gets triggered the certificate PEM files will be delivered here.
+
+![aws-console-ad-service](./images/aws-console-s3-tls-1.PNG)
