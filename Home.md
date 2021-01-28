@@ -178,6 +178,11 @@ Note the ```Outputs``` section displaying some properties of the resources creat
 
 ![letsencrypt-tls-terraform-apply](./images/letsencrypt-terraform-apply.PNG)
 
-Let's check out the resources created. Logon to your AWS account, select the S3 service and note the newly created S3 bucket derasys.ml-letsencrypt-tls-us-west-2. The bucket is now empty but once the certbot Lambda function gets triggered the certificate PEM files will be delivered here.
+Let's check out the resources created. Logon to your AWS account, select the S3 service and note the newly created S3 bucket **derasys.ml-letsencrypt-tls-us-west-2**. The bucket is now empty but once the certbot Lambda function gets triggered the certificate PEM files will be delivered here.
 
 ![aws-console-ad-service](./images/aws-console-s3-tls-1.PNG)
+
+
+In the AWS console select the Lambda service and lookup the function whose name starts with **letsencrypt-certbot-**. Checkout its properties a few of which are illustrated in the image below: note the EventBridge trigger (we will inspect that next) and the **Function code** section.
+
+![aws-console-ad-service](./images/aws-console-lambda-certbot-1.PNG)
