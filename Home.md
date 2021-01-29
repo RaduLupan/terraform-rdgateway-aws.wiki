@@ -199,4 +199,7 @@ You can force the rule to run by clicking on the ```Disable``` button and once d
 
 ![aws-console-ad-service](./images/aws-console-s3-tls-2.png)
 
-As you see in the image above, there are 4 PEM files and one README file in the letsencrypt-tls/derasys.ml folder.
+As you see in the image above, there are 4 PEM files and one README file  that landed in the letsencrypt-tls/derasys.ml folder:
+* **cert.pem** - This is the public certificate signed by Let's Encrypt's root Certificate Authority. You can download this file and if you rename its extension to **.crt** you can double-click on it in Windows and view it.
+
+![aws-console-ad-service](./images/letsencrypt-cert-pem.PNG)
