@@ -195,4 +195,8 @@ Go to the EventBridge service in the us-west-2 region and select the **invoke-le
 
 ![aws-console-ad-service](./images/aws-console-eventsbridge-1.PNG)
 
-You can force the rule to run by clicking on the ```Disable``` button and once disabled click the ```Enable``` button. This will trigger the certbot Lambda function and a new certificate will be delivered to the S3 bucket in a minute or so. Trigger the rule and let's check the certbot Lambda logs.
+You can force the rule to run by clicking on the ```Disable``` button and once disabled click the ```Enable``` button. This will trigger the certbot Lambda function and a new certificate will be delivered to the S3 bucket in a minute or so. Trigger the rule, wait a couple of minutes and head over to S3 service to take a look at the destination bucket. 
+
+![aws-console-ad-service](./images/aws-console-s3-tls-2.png)
+
+As you see in the image above, there are 4 PEM files and one README file in the letsencrypt-tls/derasys.ml folder.
