@@ -187,6 +187,10 @@ Let's check out the resources created. Logon to your AWS account, select the S3 
 
 ![aws-console-ad-service](./images/aws-console-s3-tls-1.PNG)
 
-In the AWS console select the Lambda service and lookup the function whose name starts with **letsencrypt-certbot-**. Checkout its properties a few of which are illustrated in the image below: note the EventBridge trigger and the **Function code** section, the code for this function is fed from the S3 bucket **letsencrypt-certbot-lambda-dev-1vodw3jecjvv** we just looked at.
+In the AWS console select the Lambda service and lookup the function whose name starts with **letsencrypt-certbot-**. Check out its properties, a few of which are illustrated in the image below: note the EventBridge trigger and the **Function code** section, the code for this function is fed from the S3 bucket **letsencrypt-certbot-lambda-dev-1vodw3jecjvv** we just looked at.
 
 ![aws-console-ad-service](./images/aws-console-lambda-certbot-1.PNG)
+
+Go to the EventBridge service in the us-west-2 region and select the **invoke-letsencrypt-certbot-lambda** rule. Note it has the certbot Lambda function as target and it is scheduled to run every 60 days.
+
+![aws-console-ad-service](./images/aws-console-eventsbridge-1.PNG)
