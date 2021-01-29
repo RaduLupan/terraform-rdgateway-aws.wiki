@@ -193,3 +193,4 @@ In the AWS console select the Lambda service and lookup the function whose name 
 
 Go to the EventBridge service in the us-west-2 region and select the **invoke-letsencrypt-certbot-lambda** rule. Note it has the certbot Lambda function as target and it is scheduled to run every 60 days.
 
+![aws-console-ad-service](./images/aws-console-eventsbridge-1.PNG)
