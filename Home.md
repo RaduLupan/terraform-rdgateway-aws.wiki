@@ -203,3 +203,7 @@ As you see in the image above, there are 4 PEM files and one README file  that l
 * **cert.pem** - This is the public certificate signed by Let's Encrypt's root Certificate Authority. You can download this file and if you rename its extension to **.crt** you can double-click on it in Windows and view it.
 
 ![aws-console-ad-service](./images/letsencrypt-cert-pem.PNG)
+
+* **chain.pem** - The [intermediate](https://letsencrypt.org/2020/09/17/new-root-and-intermediates.html) certificate. 
+* **fullchain.pem** - This is the **cert.pem** and **chain.pem** merged together with the certificate being on top and the intermediate certificate on the bottom. You can open this file in a text editor and note that it consists of two blocks delimited by  -----BEGIN CERTIFICATE----- and -----END CERTIFICATE----- markers. The block on top represents the **cert.pem** file and the bottom block represents the **chain.pem** file.
+* **privkey.pem** - This is the private key. The RD Gateway instance you will deploy next will download the private key along with the **fullchain.pem** file from this S3 bucket, convert them in to a [PFX](https://en.wikipedia.org/wiki/PKCS_12#Relationship_to_PFX_file_format) format using [OpenSSL](https://www.openssl.org/) and install it on the RD Gateway server.
