@@ -255,3 +255,5 @@ The messages are [JSON](https://www.json.org) documents, in the example listed b
   ]
 }
 ```
+## Step 5 — Create the RD Gateway EC2 instance
+Here we deploy the RD Gateway instance and wire it to the SQS queue so that it gets notified when a new certificate is available for download in the S3 bucket.
