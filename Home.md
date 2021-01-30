@@ -208,7 +208,11 @@ As you see in the image above, there are 4 PEM files and one README file  that l
 * **fullchain.pem** - This is the **cert.pem** and **chain.pem** merged together with the certificate being on top and the intermediate certificate on the bottom. You can open this file in a text editor and note that it consists of two blocks delimited by  -----BEGIN CERTIFICATE----- and -----END CERTIFICATE----- markers. The block on top represents the **cert.pem** file and the bottom block represents the **chain.pem** file.
 * **privkey.pem** - This is the private key. The RD Gateway instance you will deploy next will download the private key along with the **fullchain.pem** file from this S3 bucket, convert them in to a [PFX](https://en.wikipedia.org/wiki/PKCS_12#Relationship_to_PFX_file_format) format using [OpenSSL](https://www.openssl.org/) and install it on the RD Gateway server.
 
-Go to the SQS service in the us-west-2 region and lookup the queue whose name starts with **letsencrypt-certbot-**. Click on the **Send and receive messages button** and then **Poll for messages** button. You will notice the 5 messages corresponding to the five files received by the **derasys.ml-letsencrypt-tls-us-west-2** S3 bucket. The messages are [JSON](https://www.json.org) documents, in the example listed below you can see the path 
+Go to the SQS service in the us-west-2 region and lookup the queue whose name starts with **letsencrypt-certbot-**. Click on the **Send and receive messages button** and then **Poll for messages** button. You will notice the 5 messages corresponding to the five files received by the **derasys.ml-letsencrypt-tls-us-west-2** S3 bucket. 
+
+![aws-console-ad-service](./images/aws-console-sqs-1.PNG)
+
+The messages are [JSON](https://www.json.org) documents, in the example listed below you can see the ```object``` key has the path in the S3 bucket where the **fullchain.pem** file lives: ```letsencrypt-tls/derasys.ml/fullchain.pem```.
 
 ```
 {
@@ -251,4 +255,3 @@ Go to the SQS service in the us-west-2 region and lookup the queue whose name st
   ]
 }
 ```
-![aws-console-ad-service](./images/aws-console-sqs-1.PNG)
