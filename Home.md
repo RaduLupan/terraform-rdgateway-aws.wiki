@@ -208,5 +208,47 @@ As you see in the image above, there are 4 PEM files and one README file  that l
 * **fullchain.pem** - This is the **cert.pem** and **chain.pem** merged together with the certificate being on top and the intermediate certificate on the bottom. You can open this file in a text editor and note that it consists of two blocks delimited by  -----BEGIN CERTIFICATE----- and -----END CERTIFICATE----- markers. The block on top represents the **cert.pem** file and the bottom block represents the **chain.pem** file.
 * **privkey.pem** - This is the private key. The RD Gateway instance you will deploy next will download the private key along with the **fullchain.pem** file from this S3 bucket, convert them in to a [PFX](https://en.wikipedia.org/wiki/PKCS_12#Relationship_to_PFX_file_format) format using [OpenSSL](https://www.openssl.org/) and install it on the RD Gateway server.
 
-Go to the SQS service in us-west-2 and lookup the queue whose name starts with **letsencrypt-certbot-**. Click on the **Send and receive messages button**
+Go to the SQS service in the us-west-2 region and lookup the queue whose name starts with **letsencrypt-certbot-**. Click on the **Send and receive messages button** and then **Poll for messages** button. You will notice the 5 messages corresponding to the five files received by the **derasys.ml-letsencrypt-tls-us-west-2** S3 bucket. The messages are [JSON](https://www.json.org) documents, in the example listed below you can see the path 
+
+```
+{
+  "Records": [
+    {
+      "eventVersion": "2.1",
+      "eventSource": "aws:s3",
+      "awsRegion": "us-west-2",
+      "eventTime": "2021-01-29T12:31:42.984Z",
+      "eventName": "ObjectCreated:Put",
+      "userIdentity": {
+        "principalId": "AWS:AROAXK3V46CWMLENZK5RC:letsencrypt-certbot-lambda-dev-1vodw3jecjvv"
+      },
+      "requestParameters": {
+        "sourceIPAddress": "44.234.38.118"
+      },
+      "responseElements": {
+        "x-amz-request-id": "B3DDABED66C71A1A",
+        "x-amz-id-2": "nAQarq/3yNfulNXhPR4kF7c6MISU+a8i+2XrIoYM1X7Cg8giG3Yk2zcEPBMTbdaE9odYA6FxsF/uocvZip5HgvSEzrA9y4vz"
+      },
+      "s3": {
+        "s3SchemaVersion": "1.0",
+        "configurationId": "tf-s3-queue-20210127130014034200000002",
+        "bucket": {
+          "name": "derasys.ml-letsencrypt-tls-us-west-2",
+          "ownerIdentity": {
+            "principalId": "A1FMMISH2CJU1M"
+          },
+          "arn": "arn:aws:s3:::derasys.ml-letsencrypt-tls-us-west-2"
+        },
+        "object": {
+          "key": "letsencrypt-tls/derasys.ml/fullchain.pem",
+          "size": 3420,
+          "eTag": "0ac05d37469dc0512c07d6f46c94a024",
+          "versionId": "5C5dy50AT8ZgIrccrCqyz61RQGUPgbzp",
+          "sequencer": "00601400354542C26B"
+        }
+      }
+    }
+  ]
+}
+```
 ![aws-console-ad-service](./images/aws-console-sqs-1.PNG)
