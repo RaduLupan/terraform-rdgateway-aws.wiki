@@ -183,7 +183,7 @@ Let's check out the resources created. Logon to your AWS account, select the S3 
 
 ![aws-console-s3-artifacts](./images/aws-console-s3-artifacts.PNG)
 
-* **derasys.ml-letsencrypt-tls-us-west-2** is now empty but once the certbot Lambda function gets triggered the certificate PEM files will be delivered here.
+* **derasys.ml-letsencrypt-tls-us-west-2** is now empty but once the certbot Lambda function gets triggered the certificate PEM files will be delivered here. Examine the Properties tab of this bucket and note that the [default server-side encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html) and versioning are enabled and also [event notifications](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html) target an SQS queue when any object is created in the bucket. And lastly under the **Management** tab not the **ExpireOldVersionsAfter30Days** lifecycle rule that deletes previous versions after 30 days.
 
 ![aws-console-ad-service](./images/aws-console-s3-tls-1.PNG)
 
