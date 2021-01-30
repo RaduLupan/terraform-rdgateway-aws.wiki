@@ -208,4 +208,5 @@ As you see in the image above, there are 4 PEM files and one README file  that l
 * **fullchain.pem** - This is the **cert.pem** and **chain.pem** merged together with the certificate being on top and the intermediate certificate on the bottom. You can open this file in a text editor and note that it consists of two blocks delimited by  -----BEGIN CERTIFICATE----- and -----END CERTIFICATE----- markers. The block on top represents the **cert.pem** file and the bottom block represents the **chain.pem** file.
 * **privkey.pem** - This is the private key. The RD Gateway instance you will deploy next will download the private key along with the **fullchain.pem** file from this S3 bucket, convert them in to a [PFX](https://en.wikipedia.org/wiki/PKCS_12#Relationship_to_PFX_file_format) format using [OpenSSL](https://www.openssl.org/) and install it on the RD Gateway server.
 
+Go to the SQS service in us-west-2 and lookup the queue whose name starts with **letsencrypt-certbot-**. Click on the **Send and receive messages button**
 ![aws-console-ad-service](./images/aws-console-sqs-1.PNG)
