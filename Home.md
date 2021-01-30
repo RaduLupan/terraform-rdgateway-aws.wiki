@@ -212,7 +212,7 @@ Go to the SQS service in the us-west-2 region and lookup the queue whose name st
 
 ![aws-console-ad-service](./images/aws-console-sqs-1.PNG)
 
-The messages are [JSON](https://www.json.org) documents, in the example listed below you can see the ```object``` key has the path in the S3 bucket where the **fullchain.pem** file lives: ```letsencrypt-tls/derasys.ml/fullchain.pem```.
+The messages are [JSON](https://www.json.org) documents, in the example listed below you can see that the ```s3 -> object``` key contains the path in the S3 bucket where the **fullchain.pem** file lives: ```letsencrypt-tls/derasys.ml/fullchain.pem```.
 
 ```
 {
