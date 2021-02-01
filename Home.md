@@ -257,3 +257,8 @@ The messages are [JSON](https://www.json.org) documents, in the example listed b
 ```
 ## Step 5 — Create the RD Gateway EC2 instance
 Here we deploy the RD Gateway instance and wire it to the SQS queue so that it gets notified when a new certificate is available for download in the S3 bucket.
+
+The Terraform configurations are found in the [/rd-gateway](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/rd-gateway) folder.
+
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/rd-gateway/variables.tf) file:
+* **region**: The AWS region where the resources will be deployed in. We select **us-west-2** for this example.
