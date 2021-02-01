@@ -274,4 +274,4 @@ The following inputs are defined in the [variables.tf](https://github.com/RaduLu
 * **region**: The AWS region where the RD Gateway will be deployed in. We select ```us-west-2``` for this example.
 * **key_name**: The name of a [key pair](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2-key-pairs.html) that allows to decrypt the initial password for the local administrator account. Use your own key pair, I select ```test-radu-oregon``` for this example.
 * **public_subnet_id**: The  ID of a public subnet in the VPC where the RD Gateway will be deployed. We select one public subnet in the VPC created on Step 2 for this example: ```subnet-0543680358ce4915d```
-
+* **s3_bucket**: The name of the S3 bucket that contains the [scripts](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/scripts) to be installed on the EC2 instance during the bootstrap process. We select ```letsencrypt-certbot-lambda-dev-d7jyfrjakrae``` for this example as the scripts are located in the **scripts** folder on this bucket.
