@@ -289,3 +289,18 @@ The following inputs are defined in the [variables.tf](https://github.com/RaduLu
 16. **ad_domain_fqdn**: The  fully qualified domain name of the AD domain. Defaults to null. If you left the **ad_directory_id** null this value will not matter so you can also leave it null. We select ```derasys.ad``` for this example.
 17. **sns_arn**: The ARN of an SNS topic to receive notifications of TLS certificate renewal and instance recovery. Defaults to null. If you have your own SNS topic that you want to use for this purpose feed the SNS ARN here, otherwise if left null new SNS topic will be created. 
 
+With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the letsencrypt-tls folder:
+
+```terraform-tfvars
+region              = "us-west-2"
+key_name            = "test-radu-oregon"
+ad_dns_ips          = ["172.16.10.162", "172.16.11.169"]
+ad_directory_id     = "d-92670aa5da"
+ad_domain_fqdn      = "derasys.ad"
+public_subnet_id    = "subnet-0543680358ce4915d"
+rdgw_allowed_cidr   = "135.23.87.216/32"
+route53_public_zone = "derasys.ml"
+s3_bucket           = "letsencrypt-certbot-lambda-dev-d7jyfrjakrae"
+s3_bucket_tls       = "derasys.ml-letsencrypt-tls-us-west-2"
+s3_folder_tls       = "letsencrypt-tls/derasys.ml"
+sqs_url             = "https://sqs.us-west-2.amazonaws.com/<AWS_ACCOUNT>/letsencrypt-certbot-lambda-dev-d7jyfrjakrae-us-west-2"```
