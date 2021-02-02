@@ -303,4 +303,18 @@ route53_public_zone = "derasys.ml"
 s3_bucket           = "letsencrypt-certbot-lambda-dev-d7jyfrjakrae"
 s3_bucket_tls       = "derasys.ml-letsencrypt-tls-us-west-2"
 s3_folder_tls       = "letsencrypt-tls/derasys.ml"
-sqs_url             = "https://sqs.us-west-2.amazonaws.com/<AWS_ACCOUNT>/letsencrypt-certbot-lambda-dev-d7jyfrjakrae-us-west-2"```
+sqs_url             = "https://sqs.us-west-2.amazonaws.com/<AWS_ACCOUNT>/letsencrypt-certbot-lambda-dev-d7jyfrjakrae-us-west-2"
+```
+In the rd-gateway folder you can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
+
+```command
+terraform init
+```
+
+Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go straight to apply:
+
+```command
+terraform apply
+```
+Note the ```Outputs``` section displaying some properties of the resources created: 
+
