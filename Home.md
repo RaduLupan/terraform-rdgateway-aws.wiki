@@ -183,7 +183,7 @@ Let's check out the resources created. Logon to your AWS account, select the S3 
 
 ![aws-console-s3-artifacts](./images/aws-console-s3-artifacts.PNG)
 
-* **derasys.ml-letsencrypt-tls-us-west-2** is now empty but once the certbot Lambda function gets triggered the certificate PEM files will be delivered here.
+* **derasys.ml-letsencrypt-tls-us-west-2** is now empty but once the certbot Lambda function gets triggered the certificate PEM files will be delivered here. Examine the Properties tab of this bucket and note that the [default server-side encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html) and versioning are enabled and also [event notifications](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html) target an SQS queue when any object is created in the bucket. And lastly under the **Management** tab not the **ExpireOldVersionsAfter30Days** lifecycle rule that deletes previous versions after 30 days.
 
 ![aws-console-ad-service](./images/aws-console-s3-tls-1.PNG)
 
@@ -208,4 +208,113 @@ As you see in the image above, there are 4 PEM files and one README file  that l
 * **fullchain.pem** - This is the **cert.pem** and **chain.pem** merged together with the certificate being on top and the intermediate certificate on the bottom. You can open this file in a text editor and note that it consists of two blocks delimited by  -----BEGIN CERTIFICATE----- and -----END CERTIFICATE----- markers. The block on top represents the **cert.pem** file and the bottom block represents the **chain.pem** file.
 * **privkey.pem** - This is the private key. The RD Gateway instance you will deploy next will download the private key along with the **fullchain.pem** file from this S3 bucket, convert them in to a [PFX](https://en.wikipedia.org/wiki/PKCS_12#Relationship_to_PFX_file_format) format using [OpenSSL](https://www.openssl.org/) and install it on the RD Gateway server.
 
+Go to the SQS service in the us-west-2 region and lookup the queue whose name starts with **letsencrypt-certbot-**. Click on the **Send and receive messages** button and then **Poll for messages** button. You will notice the 5 messages corresponding to the five files received by the **derasys.ml-letsencrypt-tls-us-west-2** S3 bucket. 
+
 ![aws-console-ad-service](./images/aws-console-sqs-1.PNG)
+
+The messages are [JSON](https://www.json.org) documents, in the example listed below you can see that the ```s3 -> object``` key contains the path in the S3 bucket where the **fullchain.pem** file lives: ```letsencrypt-tls/derasys.ml/fullchain.pem```.
+
+```
+{
+  "Records": [
+    {
+      "eventVersion": "2.1",
+      "eventSource": "aws:s3",
+      "awsRegion": "us-west-2",
+      "eventTime": "2021-01-29T12:31:42.984Z",
+      "eventName": "ObjectCreated:Put",
+      "userIdentity": {
+        "principalId": "AWS:AROAXK3V46CWMLENZK5RC:letsencrypt-certbot-lambda-dev-1vodw3jecjvv"
+      },
+      "requestParameters": {
+        "sourceIPAddress": "44.234.38.118"
+      },
+      "responseElements": {
+        "x-amz-request-id": "B3DDABED66C71A1A",
+        "x-amz-id-2": "nAQarq/3yNfulNXhPR4kF7c6MISU+a8i+2XrIoYM1X7Cg8giG3Yk2zcEPBMTbdaE9odYA6FxsF/uocvZip5HgvSEzrA9y4vz"
+      },
+      "s3": {
+        "s3SchemaVersion": "1.0",
+        "configurationId": "tf-s3-queue-20210127130014034200000002",
+        "bucket": {
+          "name": "derasys.ml-letsencrypt-tls-us-west-2",
+          "ownerIdentity": {
+            "principalId": "A1FMMISH2CJU1M"
+          },
+          "arn": "arn:aws:s3:::derasys.ml-letsencrypt-tls-us-west-2"
+        },
+        "object": {
+          "key": "letsencrypt-tls/derasys.ml/fullchain.pem",
+          "size": 3420,
+          "eTag": "0ac05d37469dc0512c07d6f46c94a024",
+          "versionId": "5C5dy50AT8ZgIrccrCqyz61RQGUPgbzp",
+          "sequencer": "00601400354542C26B"
+        }
+      }
+    }
+  ]
+}
+```
+## Step 5 — Create the RD Gateway EC2 instance
+Here we deploy the RD Gateway instance and wire it to the SQS queue so that it gets notified when a new certificate is available for download in the S3 bucket.
+
+The Terraform configurations are found in the [/rd-gateway](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/rd-gateway) folder.
+
+The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/rd-gateway/main.tf) configuration deploys the following resources:
+* 1 x EC2 instance running Windows Server with the RDS Gateway role installed. You can specify your own AMI ID or let Terraform use the latest Windows Server 2019 AMI from the [SSM parameter store](https://aws.amazon.com/blogs/mt/query-for-the-latest-windows-ami-using-systems-manager-parameter-store/).
+* 1 x IAM role that allows the EC2 instance to retrieve messages from SQS queues, download objects from S3 buckets, and send notifications to SNS topics. The IAM policy associated with the role is defined in the [ec2-role-policy.json.tpl](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/rd-gateway/ec2-role-policy.json.tpl) JSON template.
+* 1 x Security group attached to the RD Gateway instance that allows ingress traffic on port 443 from anywhere and 3389 from specific IP only. Port 443 is required by the RDP over HTTPS connections. The RDP port 3389 does not need to be open all the time, we need it open in order to examine the RD Gateway and I recommend you specify [your own IP](https://www.whatismyip.com/) for this purpose.
+* 1 x [SSM](https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html) document that allows for the RD Gateway instance to join the AD domain (if an AD domain is specified). If no AD domain is specified the RD Gateway will not be domain-joined. The SSM document is defined in the [ssm-document.json.tpl](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/rd-gateway/ssm-document.json.tpl) JSON template.
+* 1 x Elastic IP associated with the RD Gateway instance.
+* 1 x A Record in a Route 53 public zone pointing to the elastic IP of the RD Gateway.
+* 1 x SNS topic for notifications if none specified.
+* 1 x CloudWatch alarm monitoring for ```StatusCheckFailed_System``` metric and with an associated action of [EC2 recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html). Should a host issue deem your RD Gateway unresponsive AWS will recover your instance automatically by stopping it and starting it on a new host. I strongly recommend enabling auto-recovery for all production EC2 instances that support it, it's a life saver!
+
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/rd-gateway/variables.tf) file:
+1. **region**: The AWS region where the RD Gateway will be deployed in. We select ```us-west-2``` for this example.
+2. **key_name**: The name of a [key pair](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2-key-pairs.html) that allows to decrypt the initial password for the local administrator account. Use your own key pair, I select ```test-radu-oregon``` for this example.
+3. **public_subnet_id**: The  ID of a public subnet in the VPC where the RD Gateway will be deployed. We select one public subnet in the VPC created on Step 2 for this example: ```subnet-0543680358ce4915d```
+4. **s3_bucket**: The name of the S3 bucket that contains the [scripts](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/scripts) to be installed on the EC2 instance during the bootstrap process. We select ```letsencrypt-certbot-lambda-dev-d7jyfrjakrae``` for this example as the scripts are located in the **scripts** folder on this bucket.
+5. **s3_bucket_tls**: The name of the bucket that the certbot Lambda function deposits the TLS certificates in. We select ```derasys.ml-letsencrypt-tls-us-west-2``` for this example.
+6. **s3_folder_tls**: The name of the S3 folder where the TLS certificates are deposited by the certbot Lambda. This value is ```letsencrypt-tls``` hard-coded in the [letsencrypt-tls](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/letsencrypt-tls/main.tf) layer.
+7. **sqs_url**: The URL of the SQS queue that receives notifications from S3 when new certificates arrive. Required for the RD Gateway to poll that queue and retrieve messages from. We select ```https://sqs.us-west-2.amazonaws.com/<AWS_ACCOUNT>/letsencrypt-certbot-lambda-dev-d7jyfrjakrae-us-west-2``` for this example.
+8. **environment**: A label for the environment that can be anything like dev, test, prod or anything else that makes sense for you. Default is ```dev```.
+9. **rdgw_instance_type**: The EC2 instance [type](https://aws.amazon.com/ec2/instance-types/) for the RD Gateway. Default is ```t3.small``.
+10. **rdgw_allowed_cidr**: The allowed IP range for RDP access to the RD Gateway in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing). Defaults to null which means that RDP ingress traffic will be allowed from anywhere (0.0.0.0/0). I recommend you specify your own IP, I selected my own IP for this example, ```135.23.87.216/32```.
+11. **rdgw_name**: The name of the RD Gateway instance. Defaults to ```rdgateway``` but if you override it make sure it's DNS-compliant since it will be part of your RD Gateway's DNS name. We leave the default value for this example which means that the RD Gateway's hostname will be ```rdgateway.derasys.ml```.
+12. **route53_public_zone**: The name of the public Route 53 zone (domain name) that will hold the A record for the RD Gateway instance. We select ```derasys.ml``` for this example, make sure you use your own Route 53 domain.
+13. **scripts**: The scripts in the S3 bucket to be downloaded on the EC2 instance. This is a map of keys representing the relative paths of the scripts uploaded in the S3 bucket **letsencrypt-certbot-lambda-dev-1vodw3jecjvv** in step 4. The RD Gateway instance will download those PowerShell scripts during bootstrapping process, save them in the **C:\scripts** folder, run the ```create-scheduled-task.ps1``` script a couple of times to create two scheduled tasks. The first task runs the ```renew-letsencrypt-tls.ps1``` script daily polling the SQS queue looking for messages that would indicate there is a new certificate available in the S3 bucket. This task allows for an RD Gateway that is always on to ensure that it receives a new certificate every 60 days. The second task runs the ```get-latest-letsencrypt-tls.ps1``` script when the instance starts up. This allows for an RD Gateway that shuts down off hours (and therefore might miss the new certificate notification) to ensure it downloads the latest certificate from S3 bucket where it is kept fresh by the certbot Lambda. We leave the default value for this example.
+14. **ad_directory_id**: The ID of the AD domain. Defaults to null which means that the RD Gateway will not be joined to a domain. This works fine but you have to authenticate twice when you RDP into the private instance through the RD Gateway. We select ```d-92670aa5da``` for this example to override the default.
+15. **ad_dns_ips**: The IPs of the DNS servers for the AD domain. Defaults to null. If you left the **ad_directory_id** null this value will not matter so you can also leave it null. We select ```["172.16.10.162", "172.16.11.169"]``` for this example.
+16. **ad_domain_fqdn**: The  fully qualified domain name of the AD domain. Defaults to null. If you left the **ad_directory_id** null this value will not matter so you can also leave it null. We select ```derasys.ad``` for this example.
+17. **sns_arn**: The ARN of an SNS topic to receive notifications of TLS certificate renewal and instance recovery. Defaults to null. If you have your own SNS topic that you want to use for this purpose feed the SNS ARN here, otherwise if left null new SNS topic will be created. 
+
+With the input variables established, open your favourite text editor, create a file called **terraform.tfvars** and save it in the letsencrypt-tls folder:
+
+```terraform-tfvars
+region              = "us-west-2"
+key_name            = "test-radu-oregon"
+ad_dns_ips          = ["172.16.10.162", "172.16.11.169"]
+ad_directory_id     = "d-92670aa5da"
+ad_domain_fqdn      = "derasys.ad"
+public_subnet_id    = "subnet-0543680358ce4915d"
+rdgw_allowed_cidr   = "135.23.87.216/32"
+route53_public_zone = "derasys.ml"
+s3_bucket           = "letsencrypt-certbot-lambda-dev-d7jyfrjakrae"
+s3_bucket_tls       = "derasys.ml-letsencrypt-tls-us-west-2"
+s3_folder_tls       = "letsencrypt-tls/derasys.ml"
+sqs_url             = "https://sqs.us-west-2.amazonaws.com/<AWS_ACCOUNT>/letsencrypt-certbot-lambda-dev-d7jyfrjakrae-us-west-2"
+```
+In the rd-gateway folder you can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
+
+```command
+terraform init
+```
+
+Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go straight to apply:
+
+```command
+terraform apply
+```
+Note the ```Outputs``` section displaying some properties of the resources created: 
+
