@@ -320,5 +320,7 @@ In the ```Outputs``` section record the value of the elastic IP of the RD Gatewa
 
 ![rd-gateway-terraform-apply](./images/rd-gateway-terraform-apply.png)
 
-Let's connect to the RD Gateway to check it out. If you followed the example here and specified an ```ad_directory_id``` above then your RD Gateway will be joined to that domain and you can use administrator credentials to when you RDP into the instance. If you left the ```ad_directory_id``` null then your RD Gateway will not be domain-joined and you need to decrypt the local administrator password using your private key.
+Let's connect to the RD Gateway to check it out. If you followed the example here and specified an ```ad_directory_id``` above then your RD Gateway will be joined to that domain and you can use domain administrator credentials when you RDP into the instance. If you left the ```ad_directory_id``` to its default null value then your RD Gateway will not be domain-joined and you need to decrypt the local administrator password using your private key.
+
+
 
