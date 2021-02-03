@@ -318,3 +318,4 @@ terraform apply
 ```
 Note the ```Outputs``` section displaying some properties of the resources created: 
 
+![rd-gateway-terraform-apply](./images/rd-gateway-terraform-apply.png)
