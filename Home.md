@@ -330,6 +330,6 @@ Note that the PowerSheLL scripts were downloaded in the ```C:\scripts``` folder 
 
 ![rdgateway-1](./images/rdgateway-1.PNG)
 
-Go check the **Remote Desktop Gateway Manager** console, you will find it under **Administrative Tools** -> **Remote Desktop Services** and in the **Properties** of the **RDGATEWAY** server note that the SSL Certificate tab shows that the Let's Encrypt certificate is installed.
+Go check the **Remote Desktop Gateway Manager** console, you will find it under **Administrative Tools** -> **Remote Desktop Services** and in the **Properties** of the **RDGATEWAY** server note that the **SSL Certificate** tab shows that the Let's Encrypt certificate is installed.
 
 ![rdgateway-2](./images/rdgateway-2.PNG)
