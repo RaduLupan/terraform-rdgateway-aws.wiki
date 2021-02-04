@@ -318,9 +318,9 @@ terraform apply
 ```
 In the ```Outputs``` section note the value of the elastic IP of the RD Gateway, ```rdgw_eip``` and the ```nslookup``` check confirming that an A record pointing to this IP has been created. Also, record the ID of the security group associated with the RD Gateway, ```rdgw_sg``` as it will become the allowed source for RDP traffic for the private instances that you are going to access through the RD Gateway.
 
-<INSERT NEW IMAGE HERE>
+INSERT NEW IMAGE HERE
 
-Go check the RD Gateway instance in the AWS EC2 console and note the ingress rules in its security rules allow for HTTPS from anywhere and RDP from your public IP only.
+Go check the RD Gateway instance in the AWS EC2 console and note the ingress rules in its security group allow for HTTPS from anywhere, ```0.0.0.0/0``` and RDP from your public IP only.
 
 ![aws-console-ec2-security-group.PNG](./images/aws-console-ec2-security-group.PNG)
 
