@@ -320,9 +320,9 @@ In the ```Outputs``` section note the value of the elastic IP of the RD Gateway,
 
 INSERT NEW IMAGE HERE
 
-Go check the RD Gateway instance in the AWS EC2 console and note the ingress rules in its security group allow for HTTPS from anywhere, ```0.0.0.0/0``` and RDP from your public IP only.
+Go check the RD Gateway instance in the AWS EC2 console and note that the ingress rules in its security group allow for HTTPS from anywhere, ```0.0.0.0/0``` and RDP from your public IP only. 
 
 ![aws-console-ec2-security-group.PNG](./images/aws-console-ec2-security-group.PNG)
 
-Let's connect to the RD Gateway to check it out. If you followed the example here and specified an ```ad_directory_id``` above then your RD Gateway will be joined to that domain and you can use domain administrator credentials when you RDP into the instance. If you left the ```ad_directory_id``` to its default null value then your RD Gateway will not be domain-joined and you need to decrypt the local administrator password using your private key.
+Let's connect to the RD Gateway now. If you followed the example here and specified an ```ad_directory_id``` above then your RD Gateway will be joined to that domain and you can use domain administrator credentials when you RDP into the instance. If you left the ```ad_directory_id``` to its default null value then your RD Gateway will not be domain-joined and you need to decrypt the local administrator password using your private key.
 
