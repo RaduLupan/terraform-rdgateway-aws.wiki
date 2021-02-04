@@ -300,7 +300,7 @@ ad_domain_fqdn      = "derasys.ad"
 public_subnet_id    = "subnet-0543680358ce4915d"
 rdgw_allowed_cidr   = "135.23.87.216/32"
 route53_public_zone = "derasys.ml"
-s3_bucket           = "letsencrypt-certbot-lambda-dev-d7jyfrjakrae"
+s3_bucket           = "letsencrypt-certbot-lambda-dev-1vodw3jecjvv"
 s3_bucket_tls       = "derasys.ml-letsencrypt-tls-us-west-2"
 s3_folder_tls       = "letsencrypt-tls/derasys.ml"
 sqs_url             = "https://sqs.us-west-2.amazonaws.com/<AWS_ACCOUNT>/letsencrypt-certbot-lambda-dev-d7jyfrjakrae-us-west-2"
@@ -316,9 +316,9 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 ```command
 terraform apply
 ```
-In the ```Outputs``` section record the value of the elastic IP of the RD Gateway, ```rdgw_eip``` as you will need to connect to the RD Gateway instance next and also the ID of the security group associated with the RD Gateway, ```rdgw_sg``` will become the allowed source for RDP traffic for the private instances that you are going to RDP into via the RD Gateway.
+In the ```Outputs``` section note the value of the elastic IP of the RD Gateway, ```rdgw_eip``` and the ```nslookup``` check confirming that an A record pointing to this IP has been created. Also, record the ID of the security group associated with the RD Gateway, ```rdgw_sg``` as it will become the allowed source for RDP traffic for the private instances that you are going to access through the RD Gateway.
 
 ![rd-gateway-terraform-apply](./images/rd-gateway-terraform-apply.png)
 
-Let's connect to the RD Gateway to check it out. If you followed the example here and specified an ```ad_directory_id``` above then your RD Gateway will be joined to that domain and you can use administrator credentials to when you RDP into the instance. If you left the ```ad_directory_id``` null then your RD Gateway will not be domain-joined and you need to decrypt the local administrator password using your private key.
+Let's connect to the RD Gateway to check it out. If you followed the example here and specified an ```ad_directory_id``` above then your RD Gateway will be joined to that domain and you can use domain administrator credentials when you RDP into the instance. If you left the ```ad_directory_id``` to its default null value then your RD Gateway will not be domain-joined and you need to decrypt the local administrator password using your private key.
 
