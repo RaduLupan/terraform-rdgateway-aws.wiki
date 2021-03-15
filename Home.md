@@ -334,7 +334,7 @@ Go check the **Remote Desktop Gateway Manager** console, you will find it under 
 
 ![rdgateway-2](./images/rdgateway-2.PNG)
 
-If your RD Gateway is meant to run 24 x 7, then the ```renew-letsecnrypt-tls.ps1``` task that polls the SQS queue daily will get a new certificate every 60 days. If your RD Gateway reboots or gets turned on after having been off for some time then the ```get-latest-letsencrypt-tls.ps1``` task runs at start up and gets the latest certificate from the S3 bucket. That way had the TLS certificate expired while the RD Gateway was off, it would always get a valid certificate immediatly upon start up. 
+If your RD Gateway is meant to run 24 x 7, then the ```renew-letsecnrypt-tls.ps1``` task that polls the SQS queue daily will get a new certificate every 60 days. If your RD Gateway reboots or gets turned on after having been off for some time, then the ```get-latest-letsencrypt-tls.ps1``` task runs at start up and gets the latest certificate from the S3 bucket. That way had the TLS certificate expired while the RD Gateway was off, it would always get a valid certificate  immediately upon start up. 
 
 Your RD Gateway is now ready to receive connections! Next, we will deploy an EC2 instance in a private subnet, join it to the Active Directory domain and RDP into it from outside through the RD Gateway. 
 
