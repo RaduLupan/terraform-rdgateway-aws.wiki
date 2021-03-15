@@ -339,3 +339,6 @@ If your RD Gateway is meant to run 24 x 7, then the ```renew-letsecnrypt-tls.ps1
 Your RD Gateway is now ready to receive connections! Next, we will deploy an EC2 instance in a private subnet, join it to the Active Directory domain and RDP into it from outside through the RD Gateway. 
 
 ## Step 6 (Optional) — Create an Remote Desktop Session Host in a private subnet
+Here we deploy an EC2 instance in a private subnet, join it to our Active Directory domain ```derasys.ad```, and install the RDS-RD-Server role to make it a [Remote Desktop Session Host](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-roles) (RDSH). Then as a bonus we're going to install Microsoft 365 Apps using the [Office Deployment Tool](https://docs.microsoft.com/en-us/deployoffice/overview-office-deployment-tool) and turn on [Shared Computer Activation](https://docs.microsoft.com/en-us/deployoffice/overview-shared-computer-activation).
+
+The Terraform configurations are found in the [/rds-host](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/rds-host) folder.
