@@ -273,7 +273,7 @@ The [main.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/rd-
 The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/rd-gateway/variables.tf) file:
 1. **region**: The AWS region where the RD Gateway will be deployed in. We select ```us-west-2``` for this example.
 2. **key_name**: The name of a [key pair](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2-key-pairs.html) that allows to decrypt the initial password for the local administrator account. Use your own key pair, I select ```test-radu-oregon``` for this example.
-3. **public_subnet_id**: The  ID of a public subnet in the VPC where the RD Gateway will be deployed. We select one public subnet in the VPC created on Step 2 for this example: ```subnet-0543680358ce4915d```
+3. **public_subnet_id**: The  ID of a public subnet in the VPC where the RD Gateway will be deployed. We select one public subnet in the VPC created on Step 2 for this example: ```subnet-0543680358ce4915d```.
 4. **s3_bucket**: The name of the S3 bucket that contains the [scripts](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/scripts) to be installed on the EC2 instance during the bootstrap process. We select ```letsencrypt-certbot-lambda-dev-d7jyfrjakrae``` for this example as the scripts are located in the **scripts** folder on this bucket.
 5. **s3_bucket_tls**: The name of the bucket that the certbot Lambda function deposits the TLS certificates in. We select ```derasys.ml-letsencrypt-tls-us-west-2``` for this example.
 6. **s3_folder_tls**: The name of the S3 folder where the TLS certificates are deposited by the certbot Lambda. This value is ```letsencrypt-tls``` hard-coded in the [letsencrypt-tls](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/letsencrypt-tls/main.tf) layer.
@@ -342,3 +342,16 @@ Your RD Gateway is now ready to receive connections! Next, we will deploy an EC2
 Here we deploy an EC2 instance in a private subnet, join it to our Active Directory domain ```derasys.ad```, and install the RDS-RD-Server role to make it a [Remote Desktop Session Host](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-roles) (RDSH). Then as a bonus we're going to install Microsoft 365 Apps using the [Office Deployment Tool](https://docs.microsoft.com/en-us/deployoffice/overview-office-deployment-tool) and turn on [Shared Computer Activation](https://docs.microsoft.com/en-us/deployoffice/overview-shared-computer-activation).
 
 The Terraform configurations are found in the [/rds-host](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/rds-host) folder.
+
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/terraform-rdgateway-aws/blob/main/rds-host/variables.tf) file:
+1. **region**: The AWS region where the RD Gateway will be deployed in. We select ```us-west-2``` for this example.
+2. **key_name**: The name of a [key pair](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2-key-pairs.html) that allows to decrypt the initial password for the local administrator account. Use your own key pair, I select ```test-radu-oregon``` for this example.
+3. **private_subnet_id**: The  ID of a private subnet in the VPC where the RDSH instance will be deployed. We select one private subnet in the VPC created on Step 2 for this example: ```subnet-0a8fa16bde802799e```.
+4. **ad_directory_id**: The ID of the AD domain that the RDSH instance will be joined to. We select ```d-92670aa5da``` for this example.
+5. **ad_dns_ips**: The IPs of the DNS servers for the AD domain. We select ```["172.16.10.162", "172.16.11.169"]``` for this example.
+6. **ad_domain_fqdn**: The  fully qualified domain name of the AD domain. We select ```derasys.ad``` for this example.
+7. **environment**: A label for the environment that can be anything like dev, test, prod or anything else that makes sense for you. Default is ```dev```.
+8. **rdsh_instance_type**: The EC2 instance [type](https://aws.amazon.com/ec2/instance-types/) for the RDSH instance. Default is ```t3.small``.
+9. **ami_id**: The ID of an [Amazon Machine Image](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) (AMI) to use for the RDSH instance. Default is null which means that the latest Windows Server 2019 AMI for the region will be used. We select ```ami-0831fe8c0427acf5b``` for this example.
+10. **rdgw_sg**: The ID of the security group attached to the RD Gateway instance. If you did not record this value from the ```Outputs``` section in step 5, you can get it from the EC2 console by checking the properties of the RD Gateway. We select ```sg-048d5faef16b763cb``` for this example.
+11. **download_url**: The URL for the Office Deployment Tool Click-to-Run installer. If you are not interested in installing Microsoft 365 Apps (Word, Excel, Outlook, etc.) using the Office Deployment Tool to enable Shared Computer Activation you can leave this value at its default. I select ```https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_13530-20376.exe``` for this example.
