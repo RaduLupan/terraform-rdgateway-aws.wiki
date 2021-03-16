@@ -355,3 +355,29 @@ The following inputs are defined in the [variables.tf](https://github.com/RaduLu
 9. **ami_id**: The ID of an [Amazon Machine Image](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) (AMI) to use for the RDSH instance. Default is null which means that the latest Windows Server 2019 AMI for the region will be used. We select ```ami-0831fe8c0427acf5b``` for this example.
 10. **rdgw_sg**: The ID of the security group attached to the RD Gateway instance. If you did not record this value from the ```Outputs``` section in step 5, you can get it from the EC2 console by checking the properties of the RD Gateway. We select ```sg-048d5faef16b763cb``` for this example.
 11. **download_url**: The URL for the Office Deployment Tool Click-to-Run installer. If you are not interested in installing Microsoft 365 Apps (Word, Excel, Outlook, etc.) using the Office Deployment Tool to enable Shared Computer Activation you can leave this value at its default. I select ```https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_13530-20376.exe``` for this example.
+
+With the input variables set as above, open your favourite text editor, create a file called **terraform.tfvars** and save it in the rds-host folder:
+
+```terraform-tfvars
+region            = "us-west-2"
+key_name          = "test-radu-oregon"
+private_subnet_id = "subnet-0a8fa16bde802799e"
+ad_dns_ips        = ["172.16.10.162", "172.16.11.169"]
+ad_directory_id   = "d-92670aa5da"
+ad_domain_fqdn    = "derasys.ad"
+rdgw_sg           = "sg-048d5faef16b763cb"
+ami_id            = "ami-0831fe8c0427acf5b"
+download_url      = "https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_13530-20376.exe"
+```
+
+In the rds-host folder you can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
+
+```command
+terraform init
+```
+
+Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go straight to apply:
+
+```command
+terraform apply
+```
