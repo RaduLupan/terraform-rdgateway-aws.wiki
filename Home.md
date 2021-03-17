@@ -402,6 +402,10 @@ The instructions that follow are for Windows. For Mac OS you can get the [Micros
 
 ![mstsc-connection-3](./images/mstsc-connection-3.PNG)
 
+5. Click **Yes** on the certificate warning and you are in!
+
+![mstsc-connection-4](./images/mstsc-connection-4.PNG)
+
 
 
 
