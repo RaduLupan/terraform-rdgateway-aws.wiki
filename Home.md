@@ -392,7 +392,7 @@ The instructions that follow are for Windows. For Mac OS you can get the [Micros
 1. Click on Start, type in [mstsc](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc) and launch the Remote Desktop Connection app.
 2. Click on the **Show Options** arrow to expand expand it. In the **Computer** field type in the private IP of the RDSH instance. In the **User name** field  type in the name of a domain admin user, I use ```derasys\administrator``` for this example.
 
-
+![mstsc-connection-1](./images/mstsc-connection-1.PNG)
 
 
 
