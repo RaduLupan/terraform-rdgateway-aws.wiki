@@ -339,7 +339,7 @@ If your RD Gateway is meant to run 24 x 7, then the ```renew-letsecnrypt-tls.ps1
 Your RD Gateway is now ready to receive connections! Next, we will deploy an EC2 instance in a private subnet, join it to the Active Directory domain and RDP into it from outside through the RD Gateway. 
 
 ## Step 6 (Optional) — Create an Remote Desktop Session Host in a private subnet
-Here we deploy an EC2 instance in a private subnet, join it to our Active Directory domain ```derasys.ad```, and install the RDS-RD-Server role to make it a [Remote Desktop Session Host](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-roles) (RDSH). Then as a bonus we're going to install Microsoft 365 Apps using the [Office Deployment Tool](https://docs.microsoft.com/en-us/deployoffice/overview-office-deployment-tool) and turn on [Shared Computer Activation](https://docs.microsoft.com/en-us/deployoffice/overview-shared-computer-activation).
+Here we deploy an EC2 instance in a private subnet, join it to our Active Directory domain ```derasys.ad```, and install the RDS-RD-Server role to make it a [Remote Desktop Session Host](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-roles) (RDSH). Then as a bonus we are going to install Microsoft 365 Apps using the [Office Deployment Tool](https://docs.microsoft.com/en-us/deployoffice/overview-office-deployment-tool) and turn on [Shared Computer Activation](https://docs.microsoft.com/en-us/deployoffice/overview-shared-computer-activation).
 
 The Terraform configurations are found in the [/rds-host](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/rds-host) folder.
 
@@ -381,3 +381,15 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 ```command
 terraform apply
 ```
+I will let you verify in the EC2 console that the newly deployed RDSH instance does not have a public IP and the only ingress traffic allowed in its security group is TCP 3389 (RDP) from the security group attached to the RD Gateway instance.
+
+All pieces are finally in place for us to connect to the RDSH instance through the RD Gateway!
+
+***
+The instructions that follow are for Windows. For Mac OS you can get the [Microsoft Remote Desktop app](https://apps.apple.com/us/app/microsoft-remote-desktop/id1295203466?mt=12) for example and configure it to use the RD Gateway as per [this](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-mac) Microsoft document.
+***
+
+
+
+
+
