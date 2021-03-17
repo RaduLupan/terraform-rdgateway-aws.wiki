@@ -394,5 +394,9 @@ The instructions that follow are for Windows. For Mac OS you can get the [Micros
 
 ![mstsc-connection-1](./images/mstsc-connection-1.PNG)
 
+3. Click on the **Advanced** tab, click the **Settings** button, select the **Use these RD Gateway server settings** option type in the DNS name of your RD Gateway, in this example that's ```rdgateway.derasys.ml```. If your RD Gateway is joined to the same AD domain as the RDSH instance check the **Use my RD Gateway credentials for the remote computer** box. Click OK.
+
+![mstsc-connection-2](./images/mstsc-connection-2.PNG)
+
 
 
