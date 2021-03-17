@@ -398,5 +398,11 @@ The instructions that follow are for Windows. For Mac OS you can get the [Micros
 
 ![mstsc-connection-2](./images/mstsc-connection-2.PNG)
 
+4. Click on the **General** tab and click **Connect** button. Type in your password when prompted and click OK.
+
+![mstsc-connection-3](./images/mstsc-connection-3.PNG)
+
+
+
 
 
