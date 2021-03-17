@@ -389,6 +389,9 @@ All pieces are finally in place for us to connect to the RDSH instance through t
 The instructions that follow are for Windows. For Mac OS you can get the [Microsoft Remote Desktop app](https://apps.apple.com/us/app/microsoft-remote-desktop/id1295203466?mt=12) for example and configure it to use the RD Gateway as per [this](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-mac) Microsoft document.
 ***
 
+1. Click on Start, type in [mstsc](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc) and launch the Remote Desktop Connection app.
+2. Click on the **Show Options** arrow to expand expand it. In the **Computer** field type in the private IP of the RDSH instance. In the **User name** field  type in the name of a domain admin user, I use ```derasys\administrator``` for this example.
+
 
 
 
