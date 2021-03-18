@@ -407,7 +407,7 @@ The instructions that follow are for Windows. For Mac OS you can get the [Micros
 ![mstsc-connection-4](./images/mstsc-connection-4.PNG)
 
 
-Now for the bonus part promissed at the begining of this section, let's take a look at the [Office Deployment Tool](https://docs.microsoft.com/en-us/deployoffice/office2019/deploy)(ODT). If you set the ```download_url``` variable as indicated in the ```terraform.tfvars``` file above then the ODT gets downloaded in the **C:\ODT** folder along with some XML sample configuration files. The main XML file is ```configuration.xml``` listed below:
+Now for the bonus part promissed at the begining of this section, let's take a look at the [Office Deployment Tool](https://docs.microsoft.com/en-us/deployoffice/office2019/deploy) (ODT). If you set the ```download_url``` variable as indicated in the ```terraform.tfvars``` file above then the ODT gets downloaded in the **C:\ODT** folder along with some XML sample configuration files. The main XML file is ```configuration.xml``` listed below:
 
 ```
 <Configuration>
