@@ -407,7 +407,7 @@ The instructions that follow are for Windows. For Mac OS you can get the [Micros
 ![mstsc-connection-4](./images/mstsc-connection-4.PNG)
 
 
-Now for the bonus part promissed at the begining of this section, let's take a look at the [Office Deployment Tool](https://docs.microsoft.com/en-us/deployoffice/office2019/deploy(ODT). If you set the ```download_url``` variable as indicated in the ```terraform.tfvars``` file above then the ODT gets downloaded in the **C:\ODT** folder along with some XML sample configuration files. The main XML file is ```configuration.xml``` listed below:
+Now for the bonus part promissed at the begining of this section, let's take a look at the [Office Deployment Tool](https://docs.microsoft.com/en-us/deployoffice/office2019/deploy. If you set the ```download_url``` variable as indicated in the ```terraform.tfvars``` file above then the ODT gets downloaded in the **C:\ODT** folder along with some XML sample configuration files. The main XML file is ```configuration.xml``` listed below:
 
 ```
 <Configuration>
@@ -435,8 +435,8 @@ The ```SourcePath``` key in the ```configuration.xml``` file points to a share o
 Note that the ```SharedComputerLicensing``` is set to 1 enabling [Shared Computer Activation](https://docs.microsoft.com/en-us/deployoffice/overview-shared-computer-activation) that is required if you want to deploy Microsoft 365 Apps on a Remote Desktop Session Host server.
 
 Also in the **C:\ODT** folder there are two batch files:
-* ```Office365-Download.cmd``` invokes ODT with the /download option which will download the bits into the C:\Software folder.
-* ```Office365-Install.cmd``` invokes ODT with the /configure option which will actually install the Microsoft 365 Apps as specified in the ```configuration.xml``` file.
+* ```Office365-Download.cmd``` invokes ODT with the ```/download``` option which will download the bits into the C:\Software folder.
+* ```Office365-Install.cmd``` invokes ODT with the ```/configure``` option which will actually install the Microsoft 365 Apps as specified in the ```configuration.xml``` file.
 
 If you run the ```Office365-Download.cmd``` script it will download Office in a few minutes and you can then follow up with running the ```Office365-Install.cmd``` script.
 
