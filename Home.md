@@ -381,7 +381,7 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 ```command
 terraform apply
 ```
-I will let you verify in the EC2 console that the newly deployed RDSH instance does not have a public IP and the only ingress traffic allowed in its security group is TCP 3389 (RDP) from the security group attached to the RD Gateway instance.
+I will let you verify in the EC2 console that the newly deployed RDSH instance does not have a public IP and the only ingress traffic allowed by its security group is TCP 3389 (RDP) from the security group attached to the RD Gateway instance.
 
 All pieces are finally in place for us to connect to the RDSH instance through the RD Gateway!
 
@@ -407,6 +407,38 @@ The instructions that follow are for Windows. For Mac OS you can get the [Micros
 ![mstsc-connection-4](./images/mstsc-connection-4.PNG)
 
 
+Now for the bonus part promissed at the begining of this section, let's take a look at the [Office Deployment Tool](https://docs.microsoft.com/en-us/deployoffice/office2019/deploy(ODT). If you set the ```download_url``` variable as indicated in the ```terraform.tfvars``` file above then the ODT gets downloaded in the **C:\ODT** folder along with some XML sample configuration files. The main XML file is ```configuration.xml``` listed below:
 
+```
+<Configuration>
+<Add SourcePath="\\localhost\Software\" OfficeClientEdition="32" >
+<Product ID="O365ProPlusRetail">
+<Language ID="en-us" />
+<ExcludeApp ID="Teams" />
+</Product>
+</Add>
 
+<!-- <Updates Enabled="TRUE" UpdatePath="\\Server\Share\" /> -->
+
+<Display Level="None" AcceptEULA="TRUE" />
+<Property Name="SharedComputerLicensing" Value="1" />
+
+<!-- <Logging Path="%temp%" /> -->
+
+<!-- <Property Name="AUTOACTIVATE" Value="1" /> -->
+
+</Configuration>
+```
+
+The ```SourcePath``` key in the ```configuration.xml``` file points to a share on the RDSH instance that was created by the [user-data.ps1](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/rds-host/user-data.ps1) PowerShell script during the bootstrap process.
+
+Note that the ```SharedComputerLicensing``` is set to 1 enabling [Shared Computer Activation](https://docs.microsoft.com/en-us/deployoffice/overview-shared-computer-activation) that is required if you want to deploy Microsoft 365 Apps on a Remote Desktop Session Host server.
+
+Also in the **C:\ODT** folder there are two batch files:
+* ```Office365-Download.cmd``` invokes ODT with the /download option which will download the bits into the C:\Software folder.
+* ```Office365-Install.cmd``` invokes ODT with the /configure option which will actually install the Microsoft 365 Apps as specified in the ```configuration.xml``` file.
+
+If you run the ```Office365-Download.cmd``` script it will download Office in a few minutes and you can then follow up with running the ```Office365-Install.cmd``` script.
+
+![odt-1](./images/odt-1.PNG)
 
