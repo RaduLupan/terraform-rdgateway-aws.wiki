@@ -432,13 +432,18 @@ Now for the bonus part promissed at the begining of this section, let's take a l
 
 The ```SourcePath``` key in the ```configuration.xml``` file points to a share on the RDSH instance that was created by the [user-data.ps1](https://github.com/RaduLupan/terraform-rdgateway-aws/tree/main/rds-host/user-data.ps1) PowerShell script during the bootstrap process.
 
-Note that the ```SharedComputerLicensing``` is set to 1 enabling [Shared Computer Activation](https://docs.microsoft.com/en-us/deployoffice/overview-shared-computer-activation) that is required if you want to deploy Microsoft 365 Apps on a Remote Desktop Session Host server.
+Note that the ```SharedComputerLicensing``` is set to 1 enabling [Shared Computer Activation](https://docs.microsoft.com/en-us/deployoffice/overview-shared-computer-activation) which is the preffered configuration if you want to deploy [Microsoft 365 Apps](https://docs.microsoft.com/en-us/deployoffice/deploy-microsoft-365-apps-remote-desktop-services) on a Remote Desktop Session Host server.
 
 Also in the **C:\ODT** folder there are two batch files:
-* ```Office365-Download.cmd``` invokes ODT with the ```/download``` option which will download the bits into the C:\Software folder.
-* ```Office365-Install.cmd``` invokes ODT with the ```/configure``` option which will actually install the Microsoft 365 Apps as specified in the ```configuration.xml``` file.
+* ```Office365-Download.cmd``` invokes the ODT with the ```/download``` option which will download the bits into the C:\Software folder.
+* ```Office365-Install.cmd``` invokes the ODT with the ```/configure``` option which will actually install the Microsoft 365 Apps as specified in the ```configuration.xml``` file.
 
 If you run the ```Office365-Download.cmd``` script it will download Office in a few minutes and you can then follow up with running the ```Office365-Install.cmd``` script.
 
 ![odt-1](./images/odt-1.PNG)
 
+Once the Microsoft 365 Apps are installed, launch Word or Excel and sign in with an Office 365 account that has at least a [Microsoft 365 Business Premium](https://docs.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-business-service-description) license assigned.
+
+Verify that the Shared Computer Activation succedeed: in Word go to **Account** -> **About Word**
+
+![shared-computer-activation-1](./images/shared-computer-activation-1.PNG)
