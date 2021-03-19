@@ -446,4 +446,4 @@ Once the Microsoft 365 Apps are installed, launch Word or Excel and sign in with
 
 Verify that the Shared Computer Activation succedeed: in Word go to **Account** -> **About Word**
 
-![shared-computer-activation-1](./images/shared-computer-activation-1.PNG)
+![shared-computer-activation-1](./images/shared-computer-activation-1.png)
