@@ -453,9 +453,9 @@ In this tutorial, I have showed how to deploy an Remote Desktop Gateway in AWS w
 
 The core component is the certbot Lambda function that deposits the TLS certificate in the S3 bucket (see Step 4 for details) and that can be deployed and used independently! The TLS certificate is in PEM format and nothing prevents you from installing it on a Linux instance running nginx via a cron job for example.
 
-Finally, I would like to thank kingsoftgames for the certbot-lambda implementation and to Google for revealing that link!
+Finally, I would like to thank [kingsoftgames](https://github.com/kingsoftgames) for the certbot-lambda implementation and to Google for revealing that link!
 
-I hope this solution will help somebody else out there as it helped me. If you are considering implementing it and have any questions or concerns, feel free to contact me.
+I hope this solution will help somebody else out there as it helped me. If you are considering implementing it and have any questions or concerns, feel free to contact [me](mailto:github@lupan.ca).
 
 Thank you for your time.
 
