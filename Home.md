@@ -1,4 +1,4 @@
-# How To Deploy a Remote Desktop Gateway with Free and Auto-Renewing SSL Certificate on AWS Using Terraform
+# Deploy a Remote Desktop Gateway with Auto-Renewing TLS Certificate in AWS Using Terraform
 
 ## Introduction
 The Remote Desktop Gateway (RD Gateway) is a component of Microsoft [Remote Desktop Services](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-plan-access-from-anywhere) (RDS) platform that allows end users to connect to internal network resources securely from outside the corporate firewall.
@@ -449,3 +449,14 @@ Verify that the Shared Computer Activation succedeed: in Word go to **Account** 
 ![shared-computer-activation-1](./images/shared-computer-activation-1.PNG)
 
 ## Conclusion
+In this tutorial, I have showed how to deploy an Remote Desktop Gateway in AWS with an auto-renewing TLS certificate. I implemented this solution at work in December 2018 and it has been working flawlessly ever since. We have a dozen or so RD Gateways in both pre-production and production environments and they have all been receiving their TLS certificates regularly never missing a beat for more than 2 years now.
+
+The core component is the certbot Lambda function that deposits the TLS certificate in the S3 bucket (see Step 4 for details) and that can be deployed and used independently! The TLS certificate is in PEM format and nothing prevents you from installing it on a Linux instance running nginx via a cron job for example.
+
+Finally, I would like to thank kingsoftgames for the certbot-lambda implementation and to Google for revealing that link!
+
+I hope this solution will help somebody else out there as it helped me. If you are considering implementing it and have any questions or concerns, feel free to contact me.
+
+Thank you for your time.
+
+Radu Lupan
