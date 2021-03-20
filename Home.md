@@ -1,4 +1,4 @@
-# Deploy a Remote Desktop Gateway with Auto-Renewing TLS Certificate in AWS Using Terraform
+# AWS: Deploy a Remote Desktop Gateway with Auto-Renewing TLS Certificate Using Terraform
 
 ## Introduction
 The Remote Desktop Gateway (RD Gateway) is a component of Microsoft [Remote Desktop Services](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-plan-access-from-anywhere) (RDS) platform that allows end users to connect to internal network resources securely from outside the corporate firewall.
