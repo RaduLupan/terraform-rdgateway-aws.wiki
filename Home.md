@@ -326,6 +326,11 @@ Go check the RD Gateway instance in the AWS EC2 console and note that the ingres
 
 Let's connect to the RD Gateway now. If you followed the example here and specified an ```ad_directory_id``` above then your RD Gateway will be joined to that domain and you can use domain administrator credentials when you RDP into the instance. If you left the ```ad_directory_id``` to its default null value then your RD Gateway will not be domain-joined and you need to decrypt the local administrator password using your private key.
 
+***
+**Please allow the RD Gateway instance to finish setup, join the domain and reboot**  
+It may take about 30 minutes for RD Gateway to finish setup, join the AD domain and reboot. During this time if you try to RDP into it with domain credentials you will not be able to since the domain join is done last.
+***
+
 Note that the PowerSheLL scripts were downloaded in the ```C:\scripts``` folder and in Windows Task Scheduler the task ```get-latest-letsencrypt-tls.ps1``` that triggers at system startup was already run when the instance rebooted to join the domain. If your RD Gateway is not domain-joined you can reboot it now or simply run the ```get-latest-letsencrypt-tls.ps1``` task to install the TLS certificate on the RD Gateway server.
 
 ![rdgateway-1](./images/rdgateway-1.PNG)
