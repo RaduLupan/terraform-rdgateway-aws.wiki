@@ -88,7 +88,7 @@ With the input variables established, open your favourite text editor, create a 
 region              = "us-west-2"
 ad_directory_type   = "SimpleAD"
 ad_domain_fqdn      = "derasys.ad"
-# ad_admin_password = "YourSuperStrongPassword"
+ad_admin_password = "YourSuperStrongPassword"
 vpc_id              = "vpc-02d20d9106883abd1"
 subnet_ids          = ["subnet-0a8fa16bde802799e", "subnet-096f56b34dd244255"]
 ```
